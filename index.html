@@ -53,7 +53,7 @@
       padding: 10px 14px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
     }
 
     .admin-bar.active {
@@ -92,6 +92,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
@@ -119,9 +124,9 @@
       width: 100%;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       backdrop-filter: blur(14px);
-      background: rgba(7, 9, 19, 0.85);
+      background: rgba(7, 9, 19, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
@@ -168,18 +173,25 @@
       text-overflow: ellipsis;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     /* Hero */
     .hero {
       width: 100%;
-      padding: 24px 16px 14px;
+      padding: 22px 16px 12px;
       text-align: center;
     }
 
     .hero h2 {
-      font-size: clamp(24px, 6.5vw, 38px);
-      line-height: 1.18;
+      font-size: clamp(22px, 6.2vw, 36px);
+      line-height: 1.2;
       font-weight: 900;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -188,8 +200,8 @@
     .hero p {
       width: 100%;
       color: var(--muted);
-      font-size: 14px;
-      margin: 0 auto 16px;
+      font-size: 13px;
+      margin: 0 auto 14px;
     }
 
     .search-box {
@@ -212,13 +224,18 @@
       border-color: var(--primary);
     }
 
-    /* Categories */
+    /* Instant Active Categories */
+    .cats-wrap {
+      width: 100%;
+      padding: 8px 16px 6px;
+    }
+
     .cats {
       width: 100%;
-      padding: 8px 16px 14px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      padding-bottom: 6px;
       scrollbar-width: none;
     }
 
@@ -228,7 +245,7 @@
 
     .cat-btn {
       flex-shrink: 0;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -236,19 +253,43 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.96);
     }
 
     .cat-btn.active {
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #060813;
       border-color: transparent;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(124, 92, 255, 0.35);
+    }
+
+    .active-cat-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-top: 6px;
+      border-radius: 12px;
+      background: rgba(124, 92, 255, 0.12);
+      border: 1px solid rgba(124, 92, 255, 0.28);
+      font-size: 12px;
+      color: #e9d5ff;
+    }
+
+    .active-cat-name {
       font-weight: 700;
     }
 
     /* Grid */
     .grid {
       width: 100%;
-      padding: 6px 16px 28px;
+      padding: 10px 16px 28px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
@@ -256,7 +297,7 @@
 
     .card {
       width: 100%;
-      background: linear-gradient(180deg, rgba(23, 30, 56, 0.92), rgba(15, 20, 40, 0.96));
+      background: linear-gradient(180deg, rgba(23, 30, 56, 0.94), rgba(15, 20, 40, 0.98));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
@@ -277,9 +318,9 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(124, 92, 255, 0.16);
+      background: rgba(124, 92, 255, 0.18);
       color: #c4b5fd;
-      border: 1px solid rgba(124, 92, 255, 0.3);
+      border: 1px solid rgba(124, 92, 255, 0.32);
     }
 
     .card h3 {
@@ -321,9 +362,12 @@
 
     .empty {
       text-align: center;
-      padding: 40px 16px;
+      padding: 36px 16px;
       color: var(--muted);
       font-size: 14px;
+      background: rgba(17, 22, 42, 0.6);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
     }
 
     /* Footer */
@@ -334,17 +378,21 @@
       text-align: center;
       color: var(--muted);
       font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
-    .secret-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      margin-left: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
+    .footer-admin-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      vertical-align: middle;
     }
 
     /* Modals */
@@ -440,14 +488,14 @@
 </head>
 <body>
 
-  <!-- Admin Bar -->
+  <!-- Admin Top Bar -->
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-inner">
       <div class="admin-title">SV TECH Admin</div>
       <div class="admin-actions">
-        <button class="btn btn-primary" onclick="openItemModal()">+ Add Item</button>
-        <button class="btn btn-success" onclick="openApkModal()">Update APK Link</button>
-        <button class="btn btn-danger" onclick="logoutAdmin()">Lock</button>
+        <button type="button" class="btn btn-primary" onclick="openItemModal()">+ Add Item</button>
+        <button type="button" class="btn btn-success" onclick="openApkModal()">Update APK Link</button>
+        <button type="button" class="btn btn-danger" onclick="logoutAdmin()">Lock</button>
       </div>
     </div>
   </div>
@@ -455,16 +503,18 @@
   <!-- Header -->
   <header>
     <div class="nav">
-      <a class="brand" href="#">
+      <a class="brand" href="#" onclick="resetToAll(); return false;">
         <div class="logo-badge">SV</div>
         <div class="brand-text">
           <h1>SV TECH</h1>
           <p>AI Prompts • Google Flow • AI Tools • CapCut Hub</p>
         </div>
       </a>
-      <a class="btn btn-success" id="topApkBtn" href="#download-apk" onclick="handleApkClick(event)">
-        ↓ APK
-      </a>
+      <div class="nav-right">
+        <button type="button" class="btn btn-success" id="topApkBtn" onclick="directInstallApk()">
+          ↓ Install APK
+        </button>
+      </div>
     </div>
   </header>
 
@@ -477,14 +527,21 @@
     </div>
   </section>
 
-  <!-- Categories -->
-  <div class="cats" id="categoryTabs">
-    <button class="cat-btn active" data-cat="All" onclick="selectCategory('All', this)">All</button>
-    <button class="cat-btn" data-cat="AI Photo Prompts" onclick="selectCategory('AI Photo Prompts', this)">AI Photo Prompts</button>
-    <button class="cat-btn" data-cat="AI Video Prompts" onclick="selectCategory('AI Video Prompts', this)">AI Video Prompts</button>
-    <button class="cat-btn" data-cat="Google Flow" onclick="selectCategory('Google Flow', this)">Google Flow</button>
-    <button class="cat-btn" data-cat="AI Tools" onclick="selectCategory('AI Tools', this)">AI Tools</button>
-    <button class="cat-btn" data-cat="CapCut Templates, Filters & Songs" onclick="selectCategory('CapCut Templates, Filters & Songs', this)">CapCut Templates, Filters &amp; Songs</button>
+  <!-- Instant Active Categories -->
+  <div class="cats-wrap">
+    <div class="cats" id="categoryTabs">
+      <button type="button" class="cat-btn active" data-cat="All" onclick="activateCategory('All', this)">All</button>
+      <button type="button" class="cat-btn" data-cat="AI Photo Prompts" onclick="activateCategory('AI Photo Prompts', this)">AI Photo Prompts</button>
+      <button type="button" class="cat-btn" data-cat="AI Video Prompts" onclick="activateCategory('AI Video Prompts', this)">AI Video Prompts</button>
+      <button type="button" class="cat-btn" data-cat="Google Flow" onclick="activateCategory('Google Flow', this)">Google Flow</button>
+      <button type="button" class="cat-btn" data-cat="AI Tools" onclick="activateCategory('AI Tools', this)">AI Tools</button>
+      <button type="button" class="cat-btn" data-cat="CapCut Templates, Filters & Songs" onclick="activateCategory('CapCut Templates, Filters & Songs', this)">CapCut Templates, Filters &amp; Songs</button>
+    </div>
+
+    <div class="active-cat-banner" id="activeCatBanner">
+      <span>Active Category: <strong class="active-cat-name" id="activeCatLabel">All</strong></span>
+      <span id="activeCatCount">0 items</span>
+    </div>
   </div>
 
   <!-- Items Grid -->
@@ -492,10 +549,8 @@
 
   <!-- Footer -->
   <footer>
-    <div>
-      © 2026 SV TECH — Free for Everyone
-      <span class="secret-dot" title="Admin" onclick="openLoginModal()"></span>
-    </div>
+    <div>© 2026 SV TECH — Free for Everyone</div>
+    <button type="button" class="footer-admin-btn" onclick="openLoginModal()">Admin</button>
   </footer>
 
   <!-- Admin Login Modal -->
@@ -507,8 +562,8 @@
         <input type="password" id="adminPassInput" placeholder="Enter admin password" />
       </div>
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('loginModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="verifyAdmin()">Unlock</button>
+        <button type="button" class="btn" onclick="closeModal('loginModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="verifyAdmin()">Unlock</button>
       </div>
     </div>
   </div>
@@ -541,8 +596,8 @@
         <textarea id="itemContent" placeholder="Paste prompt text, Google Flow workflow, tool URL, or CapCut link..."></textarea>
       </div>
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('itemModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="saveItem()">Save Item</button>
+        <button type="button" class="btn" onclick="closeModal('itemModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveItem()">Save Item</button>
       </div>
     </div>
   </div>
@@ -556,8 +611,8 @@
         <input type="url" id="apkUrlInput" placeholder="https://example.com/sv-tech.apk" />
       </div>
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('apkModal')">Cancel</button>
-        <button class="btn btn-success" onclick="saveApkLink()">Save APK Link</button>
+        <button type="button" class="btn" onclick="closeModal('apkModal')">Cancel</button>
+        <button type="button" class="btn btn-success" onclick="saveApkLink()">Save APK Link</button>
       </div>
     </div>
   </div>
@@ -684,41 +739,4 @@
       isAdmin = false;
       document.getElementById("adminBar").classList.remove("active");
       renderItems();
-      showToast("Admin locked");
-    }
-
-    function selectCategory(cat, btn) {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderItems();
-    }
-
-    function openItemModal(item = null) {
-      if (!isAdmin) return;
-      if (item) {
-        document.getElementById("itemModalTitle").textContent = "Edit Item";
-        document.getElementById("editItemId").value = item.id;
-        document.getElementById("itemTitle").value = item.title || "";
-        document.getElementById("itemCategory").value = item.category || "AI Photo Prompts";
-        document.getElementById("itemDesc").value = item.description || "";
-        document.getElementById("itemContent").value = item.content || "";
-      } else {
-        document.getElementById("itemModalTitle").textContent = "Add New Item";
-        document.getElementById("editItemId").value = "";
-        document.getElementById("itemTitle").value = "";
-        document.getElementById("itemCategory").value = activeCategory === "All" ? "AI Photo Prompts" : activeCategory;
-        document.getElementById("itemDesc").value = "";
-        document.getElementById("itemContent").value = "";
-      }
-      openModal("itemModal");
-    }
-
-    async function saveItem() {
-      const id = document.getElementById("editItemId").value;
-      const title = document.getElementById("itemTitle").value.trim();
-      const category = document.getElementById("itemCategory").value;
-      const description = document.getElementById("itemDesc").value.trim();
-      const content = document.getElementById("itemContent").value.trim();
-
  
