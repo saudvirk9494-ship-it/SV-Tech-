@@ -462,8 +462,7 @@
       <span class="nav-lbl">AI Tools</span>
     </button>
   </nav>
-
-  <div id="adminModal" class="modal-backdrop">
+    <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
         <h3 id="adminModalTitle">Admin Lock</h3>
@@ -602,8 +601,7 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
-
-      function copyText(text, btn) {
+          function copyText(text, btn) {
         const finish = function () {
           btn.classList.add("copied");
           btn.textContent = "✅ Copied!";
@@ -680,13 +678,11 @@
           .join("");
       }
 
-      // Download button action (works in Browser & APK WebView)
       document.getElementById("downloadLink").addEventListener("click", function (e) {
         e.preventDefault();
         window.location.href = MEDIAFIRE_URL;
       });
 
-      // Bottom navigation action
       document.getElementById("bottomNav").addEventListener("click", function (e) {
         const btn = e.target.closest(".nav-item");
         if (!btn) return;
@@ -699,10 +695,8 @@
         renderCards();
       });
 
-      // Search input action
       document.getElementById("searchInput").addEventListener("input", renderCards);
 
-      // Copy & Delete actions inside cards grid
       document.getElementById("cardsGrid").addEventListener("click", function (e) {
         const copyBtn = e.target.closest(".copy-btn");
         if (copyBtn) {
@@ -714,4 +708,82 @@
 
         const delBtn = e.target.closest(".card-del");
         if (delBtn && isAdminUnlocked) {
-          const id = Number(delBtn.getAttribute("data-del-i
+          const id = Number(delBtn.getAttribute("data-del-id"));
+          const updated = getItems().filter(function (x) { return x.id !== id; });
+          saveItems(updated);
+          renderCards();
+        }
+      });
+
+      function openAdminModal() {
+        document.getElementById("adminModal").classList.add("open");
+        if (isAdminUnlocked) {
+          document.getElementById("adminModalTitle").textContent = "Admin Panel (SV TECH)";
+          document.getElementById("adminLockBox").style.display = "none";
+          document.getElementById("adminPanelBox").style.display = "block";
+          document.getElementById("newCategory").value = currentTab;
+        } else {
+          document.getElementById("adminModalTitle").textContent = "Admin Lock";
+          document.getElementById("adminLockBox").style.display = "block";
+          document.getElementById("adminPanelBox").style.display = "none";
+          document.getElementById("passError").style.display = "none";
+          document.getElementById("adminPassInput").value = "";
+        }
+      }
+
+      document.getElementById("adminTrigger").addEventListener("click", openAdminModal);
+      document.getElementById("closeModalBtn").addEventListener("click", function () {
+        document.getElementById("adminModal").classList.remove("open");
+      });
+
+      document.getElementById("unlockBtn").addEventListener("click", function () {
+        const entered = document.getElementById("adminPassInput").value;
+        if (entered === ADMIN_PASS) {
+          isAdminUnlocked = true;
+          document.getElementById("adminTrigger").classList.add("unlocked");
+          openAdminModal();
+          renderCards();
+        } else {
+          document.getElementById("passError").style.display = "block";
+        }
+      });
+
+      document.getElementById("addItemBtn").addEventListener("click", function () {
+        const category = document.getElementById("newCategory").value;
+        const title = document.getElementById("newTitle").value.trim();
+        const tag = document.getElementById("newTag").value.trim() || category;
+        const image =
+          document.getElementById("newImage").value.trim() ||
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80";
+        const prompt = document.getElementById("newPrompt").value.trim();
+
+        if (!title || !prompt) {
+          alert("Please enter both Title and Prompt text.");
+          return;
+        }
+
+        const items = getItems();
+        items.unshift({
+          id: Date.now(),
+          category: category,
+          title: title,
+          tag: tag,
+          image: image,
+          prompt: prompt
+        });
+        saveItems(items);
+
+        document.getElementById("newTitle").value = "";
+        document.getElementById("newTag").value = "";
+        document.getElementById("newImage").value = "";
+        document.getElementById("newPrompt").value = "";
+
+        document.getElementById("adminModal").classList.remove("open");
+        renderCards();
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
