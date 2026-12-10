@@ -127,6 +127,171 @@
       color: var(--muted);
     }
 
+    .editor-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upload-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px dashed #3e3e5e;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .upload-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e5e7eb;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #09090d;
+      border: 1px solid var(--border);
+    }
+
+    #videoCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #09090d;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(124, 58, 237, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .preset-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .preset-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .slider-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .editor-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .editor-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sec-btn {
+      background: var(--surface-2);
+      border: 1px solid #35354f;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .pri-btn {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .pri-btn.recording {
+      background: #dc2626;
+    }
+
+    .pri-btn.copied {
+      background: var(--success);
+    }
+
+    .status-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 16px;
+    }
+
     .search-box {
       position: relative;
       margin-bottom: 14px;
@@ -225,11 +390,6 @@
       line-height: 1.3;
     }
 
-    .card-meta {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
     .prompt-preview {
       font-size: 11.5px;
       color: #d1d5db;
@@ -272,8 +432,8 @@
       background: #0e0e16;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 6px 2px 8px;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 4px 9px;
     }
 
     .nav-item {
@@ -286,19 +446,17 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 4px;
     }
 
     .nav-item .nav-ico {
-      font-size: 15px;
+      font-size: 16px;
       pointer-events: none;
     }
 
     .nav-item .nav-lbl {
-      font-size: 9.5px;
-      font-weight: 600;
-      line-height: 1.15;
-      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
       pointer-events: none;
     }
 
@@ -377,18 +535,6 @@
       min-height: 85px;
     }
 
-    .primary-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .error-msg {
       color: #f87171;
       font-size: 12px;
@@ -424,45 +570,87 @@
 
   <main class="container">
     <div class="section-heading">
-      <h2 id="activeTabTitle">AI Prompts</h2>
-      <span id="itemCount" class="item-count">0 items</span>
+      <h2 id="activeTabTitle">Editor</h2>
+      <span id="itemCount" class="item-count">Video Studio</span>
     </div>
 
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search title or tags..." />
-    </div>
+    <section id="editorSection" class="editor-box">
+      <div class="upload-bar">
+        <label for="videoFileInput" class="upload-label" id="videoFileLabel">🎬 Select Video from Phone</label>
+        <input type="file" id="videoFileInput" accept="video/*" style="display: none;" />
+      </div>
 
-    <div id="cardsGrid" class="grid"></div>
+      <div class="stage">
+        <canvas id="videoCanvas" width="640" height="360"></canvas>
+        <video id="sourceVideo" playsinline crossorigin="anonymous" style="display: none;"></video>
+        <span id="speedBadge" class="stage-badge">1.0x</span>
+      </div>
+
+      <input type="text" id="captionInput" class="editor-input" placeholder="Video Caption / Text..." value="SV TECH EDIT" />
+
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="preset-chip active" data-filter="none">Normal</button>
+        <button type="button" class="preset-chip" data-filter="contrast(1.35) saturate(1.45)">Beat Punch</button>
+        <button type="button" class="preset-chip" data-filter="contrast(1.2) brightness(0.9) saturate(0.75)">Cinematic</button>
+        <button type="button" class="preset-chip" data-filter="hue-rotate(25deg) saturate(1.55)">Neon Glow</button>
+        <button type="button" class="preset-chip" data-filter="grayscale(1) contrast(1.35)">B&W Drama</button>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-item">
+          <div class="slider-top"><span>Brightness</span><span id="brightVal">100%</span></div>
+          <input type="range" id="brightSlider" min="50" max="150" value="100" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-top"><span>Contrast</span><span id="contrastVal">100%</span></div>
+          <input type="range" id="contrastSlider" min="50" max="160" value="100" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-top"><span>Saturation</span><span id="satVal">100%</span></div>
+          <input type="range" id="satSlider" min="0" max="200" value="100" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-top"><span>Speed</span><span id="speedVal">1.0x</span></div>
+          <input type="range" id="speedSlider" min="0.5" max="2.0" step="0.1" value="1.0" />
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" id="playPauseBtn" class="sec-btn">▶ Play</button>
+        <button type="button" id="copyPresetBtn" class="sec-btn">📋 Copy</button>
+        <button type="button" id="exportVideoBtn" class="pri-btn">⬇ Export</button>
+      </div>
+      <div id="editorStatus" class="status-note">Select a video to play, edit, and export.</div>
+  </section>
+      <section id="cardsSection" style="display: none;">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search title..." />
+      </div>
+      <div id="cardsGrid" class="grid"></div>
+    </section>
   </main>
 
   <nav class="bottom-nav" id="bottomNav">
-    <button type="button" class="nav-item active" data-tab="AI Prompts">
-      <span class="nav-ico">✨</span>
-      <span class="nav-lbl">AI Prompts</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="AI Video Prompts">
-      <span class="nav-ico">🎬</span>
-      <span class="nav-lbl">AI Video Prompts</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="AI Photo Prompts">
-      <span class="nav-ico">🖼️</span>
-      <span class="nav-lbl">AI Photo Prompts</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="Editor">
+    <button type="button" class="nav-item active" data-tab="Editor">
       <span class="nav-ico">✂️</span>
       <span class="nav-lbl">Editor</span>
     </button>
-    <button type="button" class="nav-item" data-tab="Sounds">
-      <span class="nav-ico">🎵</span>
-      <span class="nav-lbl">Sounds</span>
+    <button type="button" class="nav-item" data-tab="AI Prompts">
+      <span class="nav-ico">✨</span>
+      <span class="nav-lbl">AI Prompts</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="AI Photo">
+      <span class="nav-ico">🖼️</span>
+      <span class="nav-lbl">AI Photo</span>
     </button>
     <button type="button" class="nav-item" data-tab="AI Tools">
       <span class="nav-ico">🤖</span>
       <span class="nav-lbl">AI Tools</span>
     </button>
   </nav>
-    <div id="adminModal" class="modal-backdrop">
+
+  <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
         <h3 id="adminModalTitle">Admin Lock</h3>
@@ -483,22 +671,14 @@
           <label>Category</label>
           <select id="newCategory">
             <option value="AI Prompts">AI Prompts</option>
-            <option value="AI Video Prompts">AI Video Prompts</option>
-            <option value="AI Photo Prompts">AI Photo Prompts</option>
-            <option value="Editor">Editor</option>
-            <option value="Sounds">Sounds</option>
+            <option value="AI Photo">AI Photo</option>
             <option value="AI Tools">AI Tools</option>
           </select>
         </div>
 
         <div class="field">
           <label>Title</label>
-          <input type="text" id="newTitle" placeholder="e.g. Cinematic Dark Portrait" />
-        </div>
-
-        <div class="field">
-          <label>Sub Tag / Label</label>
-          <input type="text" id="newTag" placeholder="e.g. Trending • AI Photo" />
+          <input type="text" id="newTitle" placeholder="Title..." />
         </div>
 
         <div class="field">
@@ -507,8 +687,8 @@
         </div>
 
         <div class="field">
-          <label>Prompt / Link / Content</label>
-          <textarea id="newPrompt" placeholder="Paste full prompt or resource text here..."></textarea>
+          <label>Prompt / Text (Single-Click Copy)</label>
+          <textarea id="newPrompt" placeholder="Write prompt or tool info..."></textarea>
         </div>
 
         <button type="button" id="addItemBtn" class="primary-btn">+ Add Card</button>
@@ -519,72 +699,22 @@
   <script>
     (function () {
       const ADMIN_PASS = "Saud194virk";
-      const STORAGE_KEY = "sv_tech_items_v1";
+      const STORAGE_KEY = "sv_tech_clean_v1";
       const MEDIAFIRE_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
-      let currentTab = "AI Prompts";
+      let currentTab = "Editor";
       let isAdminUnlocked = false;
-
-      const defaultItems = [
-        {
-          id: 1,
-          category: "AI Prompts",
-          title: "Dramatic Dark Poster Portrait",
-          tag: "Trending • AI Prompts",
-          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-          prompt: "Ultra-detailed dramatic dark orange rim-lit studio portrait poster, sharp shadows, 8k cinematic typography background, moody contrast."
-        },
-        {
-          id: 2,
-          category: "AI Video Prompts",
-          title: "Cinematic Slow-Mo Street Reel",
-          tag: "Trending • Video",
-          image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
-          prompt: "Smooth 60fps tracking shot at golden hour, neon reflections on wet asphalt, anamorphic lens flare, shallow depth of field, 4K realistic motion."
-        },
-        {
-          id: 3,
-          category: "AI Photo Prompts",
-          title: "Aesthetic Cutout Editorial",
-          tag: "AI Photo • Poster",
-          image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-          prompt: "Bold red and black magazine cover cutout portrait, high-contrast monochrome subject, clean editorial layout, crisp studio lighting."
-        },
-        {
-          id: 4,
-          category: "Editor",
-          title: "CapCut Beat-Sync Velocity Preset",
-          tag: "Editor • Preset",
-          image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80",
-          prompt: "Keyframes: 0.0s Scale 100% -> 0.2s Scale 118% Graph Ease Out -> Flash Transition 0.1s + Shake Intensity 15 Speed 40."
-        },
-        {
-          id: 5,
-          category: "Sounds",
-          title: "50+ Viral Beat-Sync SFX Pack",
-          tag: "Sounds • SFX",
-          image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
-          prompt: "Whoosh Transition + Sub Bass Drop + Camera Shutter Click + Riser Tension SFX Pack for Reels & Shorts."
-        },
-        {
-          id: 6,
-          category: "AI Tools",
-          title: "AI Voice & Background Enhancer",
-          tag: "AI Tools • Mobile",
-          image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
-          prompt: "Clean studio vocal isolation, noise removal, and 4K image upscaling workflow for mobile creators."
-        }
-      ];
+      let activePresetFilter = "none";
+      let hasVideoLoaded = false;
+      let recorder = null;
+      let recordedChunks = [];
+      let isRecording = false;
 
       function getItems() {
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
-          if (!saved) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultItems));
-            return defaultItems.slice();
-          }
-          return JSON.parse(saved);
+          return saved ? JSON.parse(saved) : [];
         } catch (e) {
-          return defaultItems.slice();
+          return [];
         }
       }
 
@@ -601,22 +731,23 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
-          function copyText(text, btn) {
-        const finish = function () {
+
+      function copyToClipboard(text, btn, defaultLabel) {
+        const done = function () {
           btn.classList.add("copied");
-          btn.textContent = "✅ Copied!";
+          btn.textContent = "✅ Copied";
           setTimeout(function () {
             btn.classList.remove("copied");
-            btn.textContent = "📋 Copy Prompt";
+            btn.textContent = defaultLabel;
           }, 1500);
         };
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(finish).catch(function () {
-            fallbackCopy(text, finish);
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text, done);
           });
         } else {
-          fallbackCopy(text, finish);
+          fallbackCopy(text, done);
         }
       }
 
@@ -635,29 +766,223 @@
         cb();
       }
 
-      function renderCards() {
-        const grid = document.getElementById("cardsGrid");
-        const query = document.getElementById("searchInput").value.trim().toLowerCase();
-        const allItems = getItems();
+      // Real Video Editor Logic
+      const videoFileInput = document.getElementById("videoFileInput");
+      const videoFileLabel = document.getElementById("videoFileLabel");
+      const videoEl = document.getElementById("sourceVideo");
+      const canvas = document.getElementById("videoCanvas");
+      const ctx = canvas.getContext("2d");
+      const brightSlider = document.getElementById("brightSlider");
+      const contrastSlider = document.getElementById("contrastSlider");
+      const satSlider = document.getElementById("satSlider");
+      const speedSlider = document.getElementById("speedSlider");
+      const captionInput = document.getElementById("captionInput");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const exportVideoBtn = document.getElementById("exportVideoBtn");
+      const editorStatus = document.getElementById("editorStatus");
+      const speedBadge = document.getElementById("speedBadge");
 
-        const filtered = allItems.filter(function (item) {
-          const matchTab = item.category === currentTab;
-          const matchSearch =
-            !query ||
-            item.title.toLowerCase().includes(query) ||
-            item.tag.toLowerCase().includes(query) ||
-            item.prompt.toLowerCase().includes(query);
-          return matchTab && matchSearch;
-        });
+      function getCombinedFilter() {
+        const b = brightSlider.value;
+        const c = contrastSlider.value;
+        const s = satSlider.value;
+        const base = "brightness(" + (b / 100) + ") contrast(" + (c / 100) + ") saturate(" + (s / 100) + ")";
+        return activePresetFilter === "none" ? base : base + " " + activePresetFilter;
+      }
 
-        document.getElementById("itemCount").textContent = filtered.length + " items";
+      function drawFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.save();
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#09090d";
+        ctx.fillRect(0, 0, w, h);
 
-        if (filtered.length === 0) {
-          grid.innerHTML = '<div class="empty-state">No items found in ' + escapeHtml(currentTab) + '.</div>';
+        if (hasVideoLoaded && videoEl.readyState >= 2) {
+          ctx.filter = getCombinedFilter();
+          const vw = videoEl.videoWidth || w;
+          const vh = videoEl.videoHeight || h;
+          const scale = Math.min(w / vw, h / vh);
+          const dw = vw * scale;
+          const dh = vh * scale;
+          const dx = (w - dw) / 2;
+          const dy = (h - dh) / 2;
+          ctx.drawImage(videoEl, dx, dy, dw, dh);
+          ctx.filter = "none";
+        } else {
+          ctx.fillStyle = "#9ca3af";
+          ctx.font = "bold 18px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Select a video above to start editing", w / 2, h / 2 - 10);
+        }
+
+        const cap = captionInput.value.trim();
+        if (cap) {
+          ctx.font = "bold 24px sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "rgba(0,0,0,0.85)";
+          ctx.strokeText(cap, w / 2, h - 28);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(cap, w / 2, h - 28);
+        }
+        ctx.restore();
+      }
+        function loopCanvas() {
+        drawFrame();
+        requestAnimationFrame(loopCanvas);
+      }
+
+      function syncEditorLabels() {
+        document.getElementById("brightVal").textContent = brightSlider.value + "%";
+        document.getElementById("contrastVal").textContent = contrastSlider.value + "%";
+        document.getElementById("satVal").textContent = satSlider.value + "%";
+        const sp = Number(speedSlider.value).toFixed(1);
+        document.getElementById("speedVal").textContent = sp + "x";
+        speedBadge.textContent = sp + "x";
+        videoEl.playbackRate = Number(speedSlider.value);
+      }
+
+      videoFileInput.addEventListener("change", function () {
+        const file = videoFileInput.files && videoFileInput.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        videoEl.src = url;
+        videoEl.load();
+        hasVideoLoaded = true;
+        videoFileLabel.textContent = "🎬 " + file.name;
+        editorStatus.textContent = "Video loaded. Tap Play or Export.";
+        videoEl.onloadedmetadata = function () {
+          videoEl.currentTime = 0;
+          syncEditorLabels();
+          drawFrame();
+        };
+      });
+
+      [brightSlider, contrastSlider, satSlider, speedSlider].forEach(function (el) {
+        el.addEventListener("input", syncEditorLabels);
+      });
+
+      document.getElementById("presetRow").addEventListener("click", function (e) {
+        const chip = e.target.closest(".preset-chip");
+        if (!chip) return;
+        document.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        activePresetFilter = chip.getAttribute("data-filter");
+      });
+
+      playPauseBtn.addEventListener("click", function () {
+        if (!hasVideoLoaded) {
+          editorStatus.textContent = "First select a video file.";
+          return;
+        }
+        if (videoEl.paused) {
+          videoEl.playbackRate = Number(speedSlider.value);
+          videoEl.play().then(function () {
+            playPauseBtn.textContent = "⏸ Pause";
+          }).catch(function () {
+            editorStatus.textContent = "Tap again to play video.";
+          });
+        } else {
+          videoEl.pause();
+          playPauseBtn.textContent = "▶ Play";
+        }
+      });
+
+      videoEl.addEventListener("ended", function () {
+        playPauseBtn.textContent = "▶ Play";
+        if (isRecording && recorder && recorder.state === "recording") {
+          recorder.stop();
+        }
+      });
+
+      exportVideoBtn.addEventListener("click", function () {
+        if (!hasVideoLoaded) {
+          editorStatus.textContent = "Select a video first to export.";
+          return;
+        }
+        if (isRecording && recorder && recorder.state === "recording") {
+          recorder.stop();
+          return;
+        }
+        if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
+          editorStatus.textContent = "Video export is not supported in this browser.";
           return;
         }
 
-        grid.innerHTML = filtered
+        recordedChunks = [];
+        const stream = canvas.captureStream(30);
+        try {
+          recorder = new MediaRecorder(stream);
+        } catch (err) {
+          editorStatus.textContent = "Could not start recording in this browser.";
+          return;
+        }
+
+        recorder.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+        };
+
+        recorder.onstop = function () {
+          isRecording = false;
+          exportVideoBtn.classList.remove("recording");
+          exportVideoBtn.textContent = "⬇ Export";
+          if (recordedChunks.length === 0) {
+            editorStatus.textContent = "No frames captured. Play video while exporting.";
+            return;
+          }
+          const blob = new Blob(recordedChunks, { type: recorder.mimeType || "video/webm" });
+          const dlUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = dlUrl;
+          a.download = "sv-tech-edited-video.webm";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          editorStatus.textContent = "Edited video exported!";
+        };
+
+        isRecording = true;
+        exportVideoBtn.classList.add("recording");
+        exportVideoBtn.textContent = "⏹ Stop";
+        editorStatus.textContent = "Recording edited video... tap Stop when done.";
+        recorder.start();
+        videoEl.currentTime = 0;
+        videoEl.playbackRate = Number(speedSlider.value);
+        videoEl.play().then(function () {
+          playPauseBtn.textContent = "⏸ Pause";
+        }).catch(function () {});
+      });
+
+      document.getElementById("copyPresetBtn").addEventListener("click", function () {
+        const info =
+          "SV TECH Video Preset | Caption: " + (captionInput.value.trim() || "") +
+          " | Brightness: " + brightSlider.value + "%" +
+          " | Contrast: " + contrastSlider.value + "%" +
+          " | Saturation: " + satSlider.value + "%" +
+          " | Speed: " + Number(speedSlider.value).toFixed(1) + "x" +
+          " | Filter: " + activePresetFilter;
+        copyToClipboard(info, this, "📋 Copy");
+      });
+
+      // Cards Section
+      function renderCards() {
+        const grid = document.getElementById("cardsGrid");
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const items = getItems().filter(function (item) {
+          const matchCat = item.category === currentTab;
+          const matchQ = !query || item.title.toLowerCase().includes(query) || item.prompt.toLowerCase().includes(query);
+          return matchCat && matchQ;
+        });
+
+        document.getElementById("itemCount").textContent = items.length + " items";
+
+        if (items.length === 0) {
+          grid.innerHTML = '<div class="empty-state">No items added yet in ' + escapeHtml(currentTab) + '.</div>';
+          return;
+        }
+
+        grid.innerHTML = items
           .map(function (item) {
             return (
               '<article class="card">' +
@@ -668,9 +993,8 @@
                 '</div>' +
                 '<div class="card-body">' +
                   '<div class="card-title">' + escapeHtml(item.title) + '</div>' +
-                  '<div class="card-meta">' + escapeHtml(item.tag) + '</div>' +
                   '<div class="prompt-preview">' + escapeHtml(item.prompt) + '</div>' +
-                  '<button type="button" class="copy-btn" data-copy-id="' + item.id + '">📋 Copy Prompt</button>' +
+                  '<button type="button" class="copy-btn" data-copy-id="' + item.id + '">📋 Copy</button>' +
                 '</div>' +
               '</article>'
             );
@@ -678,21 +1002,25 @@
           .join("");
       }
 
-      document.getElementById("downloadLink").addEventListener("click", function (e) {
-        e.preventDefault();
-        window.location.href = MEDIAFIRE_URL;
-      });
+      function syncView() {
+        document.getElementById("activeTabTitle").textContent = currentTab;
+        const isEditor = currentTab === "Editor";
+        document.getElementById("editorSection").style.display = isEditor ? "flex" : "none";
+        document.getElementById("cardsSection").style.display = isEditor ? "none" : "block";
+        if (isEditor) {
+          document.getElementById("itemCount").textContent = "Video Studio";
+        } else {
+          renderCards();
+        }
+      }
 
       document.getElementById("bottomNav").addEventListener("click", function (e) {
         const btn = e.target.closest(".nav-item");
         if (!btn) return;
-        document.querySelectorAll(".nav-item").forEach(function (el) {
-          el.classList.remove("active");
-        });
+        document.querySelectorAll(".nav-item").forEach(function (el) { el.classList.remove("active"); });
         btn.classList.add("active");
         currentTab = btn.getAttribute("data-tab");
-        document.getElementById("activeTabTitle").textContent = currentTab;
-        renderCards();
+        syncView();
       });
 
       document.getElementById("searchInput").addEventListener("input", renderCards);
@@ -702,17 +1030,21 @@
         if (copyBtn) {
           const id = Number(copyBtn.getAttribute("data-copy-id"));
           const item = getItems().find(function (x) { return x.id === id; });
-          if (item) copyText(item.prompt, copyBtn);
+          if (item) copyToClipboard(item.prompt, copyBtn, "📋 Copy");
           return;
         }
 
         const delBtn = e.target.closest(".card-del");
         if (delBtn && isAdminUnlocked) {
           const id = Number(delBtn.getAttribute("data-del-id"));
-          const updated = getItems().filter(function (x) { return x.id !== id; });
-          saveItems(updated);
+          saveItems(getItems().filter(function (x) { return x.id !== id; }));
           renderCards();
         }
+      });
+
+      document.getElementById("downloadLink").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = MEDIAFIRE_URL;
       });
 
       function openAdminModal() {
@@ -721,7 +1053,9 @@
           document.getElementById("adminModalTitle").textContent = "Admin Panel (SV TECH)";
           document.getElementById("adminLockBox").style.display = "none";
           document.getElementById("adminPanelBox").style.display = "block";
-          document.getElementById("newCategory").value = currentTab;
+          if (currentTab !== "Editor") {
+            document.getElementById("newCategory").value = currentTab;
+          }
         } else {
           document.getElementById("adminModalTitle").textContent = "Admin Lock";
           document.getElementById("adminLockBox").style.display = "block";
@@ -737,12 +1071,11 @@
       });
 
       document.getElementById("unlockBtn").addEventListener("click", function () {
-        const entered = document.getElementById("adminPassInput").value;
-        if (entered === ADMIN_PASS) {
+        if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
           isAdminUnlocked = true;
           document.getElementById("adminTrigger").classList.add("unlocked");
           openAdminModal();
-          renderCards();
+          if (currentTab !== "Editor") renderCards();
         } else {
           document.getElementById("passError").style.display = "block";
         }
@@ -751,38 +1084,31 @@
       document.getElementById("addItemBtn").addEventListener("click", function () {
         const category = document.getElementById("newCategory").value;
         const title = document.getElementById("newTitle").value.trim();
-        const tag = document.getElementById("newTag").value.trim() || category;
         const image =
           document.getElementById("newImage").value.trim() ||
           "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80";
         const prompt = document.getElementById("newPrompt").value.trim();
 
         if (!title || !prompt) {
-          alert("Please enter both Title and Prompt text.");
+          alert("Please enter Title and Prompt/Text.");
           return;
         }
 
         const items = getItems();
-        items.unshift({
-          id: Date.now(),
-          category: category,
-          title: title,
-          tag: tag,
-          image: image,
-          prompt: prompt
-        });
+        items.unshift({ id: Date.now(), category: category, title: title, image: image, prompt: prompt });
         saveItems(items);
 
         document.getElementById("newTitle").value = "";
-        document.getElementById("newTag").value = "";
         document.getElementById("newImage").value = "";
         document.getElementById("newPrompt").value = "";
-
         document.getElementById("adminModal").classList.remove("open");
-        renderCards();
+
+        if (currentTab === category) renderCards();
       });
 
-      renderCards();
+      syncEditorLabels();
+      syncView();
+      loopCanvas();
     })();
   </script>
 </body>
