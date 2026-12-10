@@ -3,139 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SV TECH — App & Tools Hub</title>
+  <title>SV TECH</title>
   <style>
     :root {
-      --bg: #070b1a;
-      --card: #101733;
-      --card-2: #162047;
-      --border: rgba(129, 140, 248, 0.25);
+      --bg: #090d1e;
+      --surface: #111836;
+      --surface-2: #18224b;
+      --border: rgba(129, 140, 248, 0.28);
       --text: #f8fafc;
-      --muted: #a5b4fc;
+      --subtext: #a5b4fc;
       --indigo: #6366f1;
       --violet: #8b5cf6;
       --cyan: #06b6d4;
-      --success: #10b981;
+      --danger: #ef4444;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 45%),
-                  radial-gradient(circle at top left, rgba(139, 92, 246, 0.22), transparent 50%),
-                  var(--bg);
-      color: var(--text);
       min-height: 100vh;
+      background: linear-gradient(160deg, #090d1e 0%, #101738 55%, #0a1628 100%);
+      color: var(--text);
       padding: 16px;
     }
 
-    .container {
-      max-width: 920px;
+    .app-wrap {
+      max-width: 900px;
       margin: 0 auto;
     }
 
-    .header {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.14));
+      background: linear-gradient(120deg, rgba(99, 102, 241, 0.24), rgba(139, 92, 246, 0.16), rgba(6, 182, 212, 0.18));
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
 
-    .brand {
+    .brand-box {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand img {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       object-fit: cover;
-      border: 2px solid var(--cyan);
-      background: var(--card);
+      border: 1.5px solid var(--cyan);
+      background: var(--surface);
     }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      background: linear-gradient(90deg, #a5b4fc, #22d3ee, #c4b5fd);
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #c7d2fe, #22d3ee, #ddd6fe);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--subtext);
     }
 
-    .actions {
+    .top-actions {
       display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
+    .btn-grad {
       background: linear-gradient(135deg, var(--indigo), var(--violet), var(--cyan));
-      color: #fff;
+      color: #ffffff;
     }
 
-    .btn-ghost {
-      background: var(--card-2);
+    .btn-dark {
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .controls {
+    .btn-del {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .admin-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-box.show {
+      display: block;
+    }
+
+    .admin-box h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #67e8f9;
+    }
+
+    .form-stack {
       display: grid;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
     }
 
-    .search-input, .field-input, .field-textarea {
+    .input, .textarea {
       width: 100%;
-      background: var(--card);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
       outline: none;
     }
 
-    .search-input:focus, .field-input:focus, .field-textarea:focus {
+    .input:focus, .textarea:focus {
       border-color: var(--cyan);
     }
 
-    .cats {
+    .filter-bar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chips-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -143,349 +174,317 @@
     }
 
     .chip {
-      background: var(--card);
-      color: var(--muted);
+      background: var(--surface);
+      color: var(--subtext);
       border: 1px solid var(--border);
+      padding: 6px 13px;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .chip.active {
       background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      color: #fff;
+      color: #ffffff;
       border-color: transparent;
     }
 
-    .grid {
+    .list-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
     }
 
-    .card {
-      background: var(--card);
+    .item-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .badge {
+    .tag {
       display: inline-block;
-      font-size: 0.75rem;
-      padding: 4px 10px;
+      font-size: 0.74rem;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(6, 182, 212, 0.16);
-      color: #67e8f9;
-      margin-bottom: 8px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      margin-bottom: 7px;
     }
 
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+    .item-card h3 {
+      font-size: 1rem;
+      margin-bottom: 5px;
     }
 
-    .card p {
-      font-size: 0.88rem;
-      color: var(--muted);
+    .item-card p {
+      font-size: 0.86rem;
+      color: var(--subtext);
       line-height: 1.45;
     }
 
-    .card-footer {
+    .card-bottom {
       display: flex;
-      gap: 8px;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    .admin-panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--cyan);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .admin-panel.open {
-      display: block;
-    }
-
-    .admin-grid {
-      display: grid;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .status-msg {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      color: var(--success);
-      min-height: 20px;
-    }
-
-    .del-btn {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      cursor: pointer;
+    .msg {
+      font-size: 0.82rem;
+      color: #34d399;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <img src="SV_Tech_icon_256kb.png" alt="SV TECH Logo" onerror="this.style.display='none'" />
+  <div class="app-wrap">
+    <div class="topbar">
+      <div class="brand-box">
+        <img class="brand-logo" src="SV_Tech_icon_256kb.png" alt="SV TECH" onerror="this.style.display='none'" />
         <div>
-          <h1>SV TECH</h1>
-          <p>Direct Downloads, AI & Creator Resources</p>
+          <div class="brand-title">SV TECH</div>
+          <div class="brand-sub">Apps, Tools & Resources</div>
         </div>
       </div>
 
-      <div class="actions">
-        <a id="directDownloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+      <div class="top-actions">
+        <a id="directApkBtn" class="btn btn-grad" href="#" target="_blank" rel="noopener noreferrer">
           Direct Download
         </a>
-        <button id="adminToggleBtn" class="btn btn-ghost" type="button">
-          Admin
-        </button>
+        <button id="adminBtn" class="btn btn-dark" type="button">Admin</button>
       </div>
-    </header>
+    </div>
 
-    <section id="adminPanel" class="admin-panel">
-      <h3>Admin Panel (Local Storage)</h3>
-      <div class="admin-grid">
-        <input id="itemTitle" class="field-input" type="text" placeholder="Item Title (e.g. SV TECH v1.0)" />
-        <input id="itemCategory" class="field-input" type="text" placeholder="Category (e.g. App, Tools, Templates)" />
-        <input id="itemUrl" class="field-input" type="url" placeholder="Direct Download / Link URL (https://...)" />
-        <textarea id="itemDesc" class="field-textarea" rows="2" placeholder="Short description..."></textarea>
-        <div class="actions">
-          <button id="addItemBtn" class="btn btn-primary" type="button">Save Item</button>
-          <button id="logoutAdminBtn" class="btn btn-ghost" type="button">Lock Admin</button>
+    <div id="adminBox" class="admin-box">
+      <h2>Admin Panel</h2>
+      <div class="form-stack">
+        <input id="titleInput" class="input" type="text" placeholder="Title" />
+        <input id="catInput" class="input" type="text" placeholder="Category (e.g. App, Tools, Templates)" />
+        <input id="urlInput" class="input" type="url" placeholder="Link URL (https://...)" />
+        <textarea id="descInput" class="textarea" rows="2" placeholder="Description"></textarea>
+        <div class="top-actions">
+          <button id="saveBtn" class="btn btn-grad" type="button">Save</button>
+          <button id="lockBtn" class="btn btn-dark" type="button">Lock</button>
         </div>
-        <div id="adminStatus" class="status-msg"></div>
+        <div id="statusText" class="msg"></div>
       </div>
-    </section>
+    </div>
 
-    <section class="controls">
-      <input id="searchInput" class="search-input" type="search" placeholder="Search apps, tools, or resources..." />
-      <div id="categoryChips" class="cats"></div>
-    </section>
+    <div class="filter-bar">
+      <input id="searchBox" class="input" type="search" placeholder="Search..." />
+      <div id="chipsRow" class="chips-row"></div>
+    </div>
 
-    <main id="itemsGrid" class="grid"></main>
+    <div id="cardsGrid" class="list-grid"></div>
   </div>
 
   <script>
-    const DIRECT_DOWNLOAD_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
-    const ADMIN_PASS = "Saud194";
-    const STORAGE_KEY = "sv_tech_items_v2";
+    const DIRECT_DOWNLOAD_LINK = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
+    const ADMIN_PASSWORD = "Saud194";
+    const STORAGE_KEY = "sv_tech_classic_items";
 
-    const defaultItems = [
+    const initialItems = [
       {
-        id: "sv-tech-apk-v1",
-        title: "SV TECH v1.0 APK",
+        id: "sv-tech-release",
+        title: "SV TECH v1.0",
         category: "App",
-        description: "Download app-release.apk via MediaFire and tap the APK file after download to install.",
-        url: DIRECT_DOWNLOAD_URL
+        description: "Android APK file available via Direct Download button above.",
+        url: DIRECT_DOWNLOAD_LINK,
+        actionLabel: "Get APK"
       },
       {
-        id: "capcut-creator",
-        title: "Beat-Sync & Editing Pack",
+        id: "creator-pack",
+        title: "Creator & Edit Pack",
         category: "Templates",
-        description: "Mobile-ready editing resources and creator templates curated by SV TECH.",
-        url: DIRECT_DOWNLOAD_URL
+        description: "Editing styles, templates, and visual resources.",
+        url: "#",
+        actionLabel: "Open"
       },
       {
-        id: "ai-prompts",
-        title: "AI Prompts & Utility Hub",
+        id: "ai-tools",
+        title: "AI & Web Tools",
         category: "Tools",
-        description: "Quick prompts and mobile-first tools organized for fast daily workflows.",
-        url: DIRECT_DOWNLOAD_URL
+        description: "Prompts, workflow helpers, and mobile utilities.",
+        url: "#",
+        actionLabel: "Open"
       }
     ];
 
-    let isAdminUnlocked = false;
-    let activeCategory = "All";
+    let unlocked = false;
+    let selectedCat = "All";
 
-    const directDownloadBtn = document.getElementById("directDownloadBtn");
-    const adminToggleBtn = document.getElementById("adminToggleBtn");
-    const adminPanel = document.getElementById("adminPanel");
-    const logoutAdminBtn = document.getElementById("logoutAdminBtn");
-    const addItemBtn = document.getElementById("addItemBtn");
-    const adminStatus = document.getElementById("adminStatus");
-    const searchInput = document.getElementById("searchInput");
-    const categoryChips = document.getElementById("categoryChips");
-    const itemsGrid = document.getElementById("itemsGrid");
+    const directApkBtn = document.getElementById("directApkBtn");
+    const adminBtn = document.getElementById("adminBtn");
+    const adminBox = document.getElementById("adminBox");
+    const saveBtn = document.getElementById("saveBtn");
+    const lockBtn = document.getElementById("lockBtn");
+    const statusText = document.getElementById("statusText");
+    const searchBox = document.getElementById("searchBox");
+    const chipsRow = document.getElementById("chipsRow");
+    const cardsGrid = document.getElementById("cardsGrid");
 
-    directDownloadBtn.href = DIRECT_DOWNLOAD_URL;
+    directApkBtn.href = DIRECT_DOWNLOAD_LINK;
 
-    function getItems() {
+    function loadItems() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultItems));
-          return [...defaultItems];
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialItems));
+          return [...initialItems];
         }
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultItems];
+        const data = JSON.parse(saved);
+        return Array.isArray(data) && data.length ? data : [...initialItems];
       } catch {
-        return [...defaultItems];
+        return [...initialItems];
       }
     }
 
-    function saveItems(items) {
+    function storeItems(items) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
-    function renderCategories(items) {
-      const cats = ["All", ...new Set(items.map((i) => i.category).filter(Boolean))];
-      categoryChips.innerHTML = "";
-      cats.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          render();
-        };
-        categoryChips.appendChild(btn);
-      });
-    }
-
-    function renderItems(items) {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = items.filter((item) => {
-        const matchCat = activeCategory === "All" || item.category === activeCategory;
-        const matchSearch =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q);
-        return matchCat && matchSearch;
-      });
-
-      itemsGrid.innerHTML = "";
-      if (!filtered.length) {
-        itemsGrid.innerHTML = '<p style="color: var(--muted);">No matching items found.</p>';
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <span class="badge">${escapeHtml(item.category || "General")}</span>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.description)}</p>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-primary" href="${escapeAttr(item.url || DIRECT_DOWNLOAD_URL)}" target="_blank" rel="noopener noreferrer">
-              Download
-            </a>
-            ${isAdminUnlocked ? `<button class="del-btn" data-id="${escapeAttr(item.id)}" type="button">Delete</button>` : ""}
-          </div>
-        `;
-        itemsGrid.appendChild(card);
-      });
-
-      if (isAdminUnlocked) {
-        itemsGrid.querySelectorAll(".del-btn").forEach((btn) => {
-          btn.onclick = () => {
-            const id = btn.getAttribute("data-id");
-            const next = getItems().filter((x) => x.id !== id);
-            saveItems(next);
-            render();
-          };
-        });
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
+    function esc(v) {
+      return String(v ?? "")
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
     }
 
-    function escapeAttr(str) {
-      return String(str).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    function drawChips(items) {
+      const cats = ["All", ...new Set(items.map((x) => x.category).filter(Boolean))];
+      chipsRow.innerHTML = "";
+      cats.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (cat === selectedCat ? " active" : "");
+        b.textContent = cat;
+        b.onclick = () => {
+          selectedCat = cat;
+          draw();
+        };
+        chipsRow.appendChild(b);
+      });
     }
 
-    function render() {
-      const items = getItems();
-      renderCategories(items);
-      renderItems(items);
-    }
+    function drawCards(items) {
+      const term = searchBox.value.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const catOk = selectedCat === "All" || item.category === selectedCat;
+        const searchOk =
+          !term ||
+          (item.title || "").toLowerCase().includes(term) ||
+          (item.description || "").toLowerCase().includes(term) ||
+          (item.category || "").toLowerCase().includes(term);
+        return catOk && searchOk;
+      });
 
-    adminToggleBtn.onclick = () => {
-      if (isAdminUnlocked) {
-        adminPanel.classList.toggle("open");
+      cardsGrid.innerHTML = "";
+      if (!filtered.length) {
+        cardsGrid.innerHTML = '<p style="color: var(--subtext);">Nothing found.</p>';
         return;
       }
-      const entered = prompt("Enter Admin Password:");
-      if (entered === null) return;
-      if (entered === ADMIN_PASS) {
-        isAdminUnlocked = true;
-        adminPanel.classList.add("open");
-        adminStatus.textContent = "Admin unlocked.";
-        render();
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        const hasRealUrl = item.url && item.url !== "#";
+        card.innerHTML = `
+          <div>
+            <span class="tag">${esc(item.category || "General")}</span>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.description)}</p>
+          </div>
+          <div class="card-bottom">
+            <a class="btn btn-dark" href="${esc(item.url || "#")}" ${hasRealUrl ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+              ${esc(item.actionLabel || "Open")}
+            </a>
+            ${unlocked ? `<button class="btn-del" data-id="${esc(item.id)}" type="button">Delete</button>` : ""}
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+
+      if (unlocked) {
+        cardsGrid.querySelectorAll(".btn-del").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-id");
+            storeItems(loadItems().filter((x) => x.id !== id));
+            draw();
+          };
+        });
+      }
+    }
+
+    function draw() {
+      const items = loadItems();
+      drawChips(items);
+      drawCards(items);
+    }
+
+    adminBtn.onclick = () => {
+      if (unlocked) {
+        adminBox.classList.toggle("show");
+        return;
+      }
+      const pass = prompt("Enter Admin Password:");
+      if (pass === null) return;
+      if (pass === ADMIN_PASSWORD) {
+        unlocked = true;
+        adminBox.classList.add("show");
+        statusText.textContent = "Unlocked.";
+        draw();
       } else {
-        alert("Incorrect password.");
+        alert("Wrong password.");
       }
     };
 
-    logoutAdminBtn.onclick = () => {
-      isAdminUnlocked = false;
-      adminPanel.classList.remove("open");
-      adminStatus.textContent = "";
-      render();
+    lockBtn.onclick = () => {
+      unlocked = false;
+      adminBox.classList.remove("show");
+      statusText.textContent = "";
+      draw();
     };
 
-    addItemBtn.onclick = () => {
-      if (!isAdminUnlocked) return;
-      const title = document.getElementById("itemTitle").value.trim();
-      const category = document.getElementById("itemCategory").value.trim() || "General";
-      const url = document.getElementById("itemUrl").value.trim() || DIRECT_DOWNLOAD_URL;
-      const description = document.getElementById("itemDesc").value.trim() || "Direct download resource.";
+    saveBtn.onclick = () => {
+      if (!unlocked) return;
+      const title = document.getElementById("titleInput").value.trim();
+      const category = document.getElementById("catInput").value.trim() || "General";
+      const url = document.getElementById("urlInput").value.trim() || "#";
+      const description = document.getElementById("descInput").value.trim() || "";
 
       if (!title) {
-        adminStatus.textContent = "Please enter a title.";
+        statusText.textContent = "Enter title.";
         return;
       }
 
-      const items = getItems();
+      const items = loadItems();
       items.unshift({
-        id: "item_" + Date.now(),
+        id: "id_" + Date.now(),
         title,
         category,
         description,
-        url
+        url,
+        actionLabel: "Open"
       });
-      saveItems(items);
+      storeItems(items);
 
-      document.getElementById("itemTitle").value = "";
-      document.getElementById("itemCategory").value = "";
-      document.getElementById("itemUrl").value = "";
-      document.getElementById("itemDesc").value = "";
-      adminStatus.textContent = "Item saved to localStorage.";
-      render();
+      document.getElementById("titleInput").value = "";
+      document.getElementById("catInput").value = "";
+      document.getElementById("urlInput").value = "";
+      document.getElementById("descInput").value = "";
+      statusText.textContent = "Saved.";
+      draw();
     };
 
-    searchInput.addEventListener("input", render);
-    render();
+    searchBox.addEventListener("input", draw);
+    draw();
   </script>
 </body>
 </html>
