@@ -13,7 +13,6 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #7c3aed;
-      --accent-2: #06b6d4;
       --success: #10b981;
     }
 
@@ -28,17 +27,15 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 82px;
+      padding-bottom: 84px;
       min-height: 100vh;
     }
 
-    /* Top Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 10, 15, 0.94);
-      backdrop-filter: blur(12px);
+      background: #0a0a0f;
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       display: flex;
@@ -67,7 +64,6 @@
     .brand-title {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.4px;
       color: #fff;
       white-space: nowrap;
     }
@@ -78,18 +74,15 @@
 
     .admin-word {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 6px;
       cursor: pointer;
-      user-select: none;
-      transition: 0.2s;
     }
 
-    .admin-word:hover,
     .admin-word.unlocked {
       color: #fff;
       border-color: var(--accent);
@@ -103,12 +96,12 @@
       font-weight: 700;
       padding: 8px 14px;
       border-radius: 10px;
+      border: none;
+      cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
       flex-shrink: 0;
     }
 
-    /* Search & Header Info */
     .container {
       max-width: 680px;
       margin: 0 auto;
@@ -126,7 +119,6 @@
       font-size: 15px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
       color: #e5e7eb;
     }
 
@@ -151,10 +143,6 @@
       outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
     .search-icon {
       position: absolute;
       left: 13px;
@@ -165,7 +153,6 @@
       pointer-events: none;
     }
 
-    /* 2-Column App Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -187,7 +174,6 @@
       width: 100%;
       aspect-ratio: 4 / 5;
       background: var(--surface-2);
-      overflow: hidden;
     }
 
     .card-thumb {
@@ -213,11 +199,11 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(220, 38, 38, 0.92);
+      background: #dc2626;
       color: #fff;
       border: none;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       font-size: 12px;
       font-weight: 700;
@@ -237,10 +223,6 @@
       font-weight: 700;
       color: #fff;
       line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .card-meta {
@@ -260,7 +242,6 @@
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      word-break: break-word;
     }
 
     .copy-btn {
@@ -271,35 +252,24 @@
       color: #fff;
       font-size: 12px;
       font-weight: 700;
-      padding: 8px;
+      padding: 9px;
       border-radius: 9px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.2s;
-    }
-
-    .copy-btn:active {
-      transform: scale(0.98);
     }
 
     .copy-btn.copied {
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(16, 185, 129, 0.2);
       border-color: var(--success);
       color: #6ee7b7;
     }
 
-    /* Bottom Navigation Bar (6 Tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 60;
-      background: rgba(14, 14, 22, 0.97);
-      backdrop-filter: blur(12px);
+      background: #0e0e16;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -321,7 +291,7 @@
 
     .nav-item .nav-ico {
       font-size: 15px;
-      line-height: 1;
+      pointer-events: none;
     }
 
     .nav-item .nav-lbl {
@@ -329,18 +299,17 @@
       font-weight: 600;
       line-height: 1.15;
       text-align: center;
-      word-break: break-word;
+      pointer-events: none;
     }
 
     .nav-item.active {
       color: #a78bfa;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       z-index: 100;
       display: none;
       align-items: center;
@@ -370,17 +339,12 @@
       margin-bottom: 12px;
     }
 
-    .modal-head h3 {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
     .close-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -411,7 +375,6 @@
 
     .field textarea {
       min-height: 85px;
-      resize: vertical;
     }
 
     .primary-btn {
@@ -447,20 +410,18 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="brand-left">
       <img src="SV_Tech_icon_256kb.png" alt="SV TECH" class="brand-logo" onerror="this.style.display='none'" />
       <div class="brand-title">SV <span>TECH</span></div>
-      <span id="adminTrigger" class="admin-word" onclick="openAdminModal()">Admin</span>
+      <button type="button" id="adminTrigger" class="admin-word">Admin</button>
     </div>
 
-    <a href="https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file" target="_blank" rel="noopener" class="download-btn">
+    <a id="downloadLink" href="https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file" class="download-btn">
       Download
     </a>
   </header>
 
-  <!-- Main Content -->
   <main class="container">
     <div class="section-heading">
       <h2 id="activeTabTitle">AI Prompts</h2>
@@ -469,59 +430,55 @@
 
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search title or tags..." oninput="renderCards()" />
+      <input type="text" id="searchInput" placeholder="Search title or tags..." />
     </div>
 
     <div id="cardsGrid" class="grid"></div>
   </main>
 
-  <!-- Bottom Navigation (Exact 6 Tabs) -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="AI Prompts" onclick="switchTab(this)">
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" class="nav-item active" data-tab="AI Prompts">
       <span class="nav-ico">✨</span>
       <span class="nav-lbl">AI Prompts</span>
     </button>
-    <button class="nav-item" data-tab="AI Video Prompts" onclick="switchTab(this)">
+    <button type="button" class="nav-item" data-tab="AI Video Prompts">
       <span class="nav-ico">🎬</span>
       <span class="nav-lbl">AI Video Prompts</span>
     </button>
-    <button class="nav-item" data-tab="AI Photo Prompts" onclick="switchTab(this)">
+    <button type="button" class="nav-item" data-tab="AI Photo Prompts">
       <span class="nav-ico">🖼️</span>
       <span class="nav-lbl">AI Photo Prompts</span>
     </button>
-    <button class="nav-item" data-tab="Editor" onclick="switchTab(this)">
+    <button type="button" class="nav-item" data-tab="Editor">
       <span class="nav-ico">✂️</span>
       <span class="nav-lbl">Editor</span>
     </button>
-    <button class="nav-item" data-tab="Sounds" onclick="switchTab(this)">
+    <button type="button" class="nav-item" data-tab="Sounds">
       <span class="nav-ico">🎵</span>
       <span class="nav-lbl">Sounds</span>
     </button>
-    <button class="nav-item" data-tab="AI Tools" onclick="switchTab(this)">
+    <button type="button" class="nav-item" data-tab="AI Tools">
       <span class="nav-ico">🤖</span>
       <span class="nav-lbl">AI Tools</span>
     </button>
   </nav>
 
-  <!-- Admin Lock & Panel Modal -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
         <h3 id="adminModalTitle">Admin Lock</h3>
-        <button class="close-btn" onclick="closeAdminModal()">✕</button>
+        <button type="button" id="closeModalBtn" class="close-btn">✕</button>
       </div>
 
-      <!-- Password Screen -->
       <div id="adminLockBox">
         <div class="field">
           <label>Enter Admin Password</label>
           <input type="password" id="adminPassInput" placeholder="Password..." />
         </div>
         <div id="passError" class="error-msg">Wrong password!</div>
-        <button class="primary-btn" onclick="unlockAdmin()">Unlock Admin</button>
+        <button type="button" id="unlockBtn" class="primary-btn">Unlock Admin</button>
       </div>
 
-      <!-- Admin Add Content Form -->
       <div id="adminPanelBox" style="display: none;">
         <div class="field">
           <label>Category</label>
@@ -551,184 +508,210 @@
         </div>
 
         <div class="field">
-          <label>Prompt / Link / Content (Single-Click Copy)</label>
+          <label>Prompt / Link / Content</label>
           <textarea id="newPrompt" placeholder="Paste full prompt or resource text here..."></textarea>
         </div>
 
-        <button class="primary-btn" onclick="addNewItem()">+ Add Card</button>
+        <button type="button" id="addItemBtn" class="primary-btn">+ Add Card</button>
       </div>
     </div>
   </div>
 
   <script>
-    const ADMIN_PASS = "Saud194virk";
-    const STORAGE_KEY = "sv_tech_items_v1";
-    let currentTab = "AI Prompts";
-    let isAdminUnlocked = false;
+    (function () {
+      const ADMIN_PASS = "Saud194virk";
+      const STORAGE_KEY = "sv_tech_items_v1";
+      const MEDIAFIRE_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
+      let currentTab = "AI Prompts";
+      let isAdminUnlocked = false;
 
-    const defaultItems = [
-      {
-        id: 1,
-        category: "AI Prompts",
-        title: "Dramatic Dark Poster Portrait",
-        tag: "Trending • AI Prompts",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-        prompt: "Ultra-detailed dramatic dark orange rim-lit studio portrait poster, sharp shadows, 8k cinematic typography background, moody contrast."
-      },
-      {
-        id: 2,
-        category: "AI Video Prompts",
-        title: "Cinematic Slow-Mo Street Reel",
-        tag: "Trending • Video",
-        image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
-        prompt: "Smooth 60fps tracking shot at golden hour, neon reflections on wet asphalt, anamorphic lens flare, shallow depth of field, 4K realistic motion."
-      },
-      {
-        id: 3,
-        category: "AI Photo Prompts",
-        title: "Aesthetic Cutout Editorial",
-        tag: "AI Photo • Poster",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-        prompt: "Bold red and black magazine cover cutout portrait, high-contrast monochrome subject, clean editorial layout, crisp studio lighting."
-      },
-      {
-        id: 4,
-        category: "Editor",
-        title: "CapCut Beat-Sync Velocity Preset",
-        tag: "Editor • Preset",
-        image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80",
-        prompt: "Keyframes: 0.0s Scale 100% -> 0.2s Scale 118% Graph Ease Out -> Flash Transition 0.1s + Shake Intensity 15 Speed 40."
-      },
-      {
-        id: 5,
-        category: "Sounds",
-        title: "50+ Viral Beat-Sync SFX Pack",
-        tag: "Sounds • SFX",
-        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
-        prompt: "Whoosh Transition + Sub Bass Drop + Camera Shutter Click + Riser Tension SFX Pack for Reels & Shorts."
-      },
-      {
-        id: 6,
-        category: "AI Tools",
-        title: "AI Voice & Background Enhancer",
-        tag: "AI Tools • Mobile",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
-        prompt: "Clean studio vocal isolation, noise removal, and 4K image upscaling workflow for mobile creators."
+      const defaultItems = [
+        {
+          id: 1,
+          category: "AI Prompts",
+          title: "Dramatic Dark Poster Portrait",
+          tag: "Trending • AI Prompts",
+          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+          prompt: "Ultra-detailed dramatic dark orange rim-lit studio portrait poster, sharp shadows, 8k cinematic typography background, moody contrast."
+        },
+        {
+          id: 2,
+          category: "AI Video Prompts",
+          title: "Cinematic Slow-Mo Street Reel",
+          tag: "Trending • Video",
+          image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
+          prompt: "Smooth 60fps tracking shot at golden hour, neon reflections on wet asphalt, anamorphic lens flare, shallow depth of field, 4K realistic motion."
+        },
+        {
+          id: 3,
+          category: "AI Photo Prompts",
+          title: "Aesthetic Cutout Editorial",
+          tag: "AI Photo • Poster",
+          image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+          prompt: "Bold red and black magazine cover cutout portrait, high-contrast monochrome subject, clean editorial layout, crisp studio lighting."
+        },
+        {
+          id: 4,
+          category: "Editor",
+          title: "CapCut Beat-Sync Velocity Preset",
+          tag: "Editor • Preset",
+          image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80",
+          prompt: "Keyframes: 0.0s Scale 100% -> 0.2s Scale 118% Graph Ease Out -> Flash Transition 0.1s + Shake Intensity 15 Speed 40."
+        },
+        {
+          id: 5,
+          category: "Sounds",
+          title: "50+ Viral Beat-Sync SFX Pack",
+          tag: "Sounds • SFX",
+          image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
+          prompt: "Whoosh Transition + Sub Bass Drop + Camera Shutter Click + Riser Tension SFX Pack for Reels & Shorts."
+        },
+        {
+          id: 6,
+          category: "AI Tools",
+          title: "AI Voice & Background Enhancer",
+          tag: "AI Tools • Mobile",
+          image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+          prompt: "Clean studio vocal isolation, noise removal, and 4K image upscaling workflow for mobile creators."
+        }
+      ];
+
+      function getItems() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultItems));
+            return defaultItems.slice();
+          }
+          return JSON.parse(saved);
+        } catch (e) {
+          return defaultItems.slice();
+        }
       }
-    ];
 
-    function getItems() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultItems));
-        return defaultItems;
+      function saveItems(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
       }
-      try {
-        return JSON.parse(saved);
-      } catch {
-        return defaultItems;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    }
 
-    function saveItems(items) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    }
+      function copyText(text, btn) {
+        const finish = function () {
+          btn.classList.add("copied");
+          btn.textContent = "✅ Copied!";
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            btn.textContent = "📋 Copy Prompt";
+          }, 1500);
+        };
 
-    function switchTab(btn) {
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      btn.classList.add("active");
-      currentTab = btn.getAttribute("data-tab");
-      document.getElementById("activeTabTitle").textContent = currentTab;
-      renderCards();
-    }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(finish).catch(function () {
+            fallbackCopy(text, finish);
+          });
+        } else {
+          fallbackCopy(text, finish);
+        }
+      }
 
-    function renderCards() {
-      const grid = document.getElementById("cardsGrid");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const allItems = getItems();
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
 
-      const filtered = allItems.filter(item => {
-        const matchTab = item.category === currentTab;
-        const matchSearch =
-          !query ||
-          item.title.toLowerCase().includes(query) ||
-          item.tag.toLowerCase().includes(query) ||
-          item.prompt.toLowerCase().includes(query);
-        return matchTab && matchSearch;
+      function renderCards() {
+        const grid = document.getElementById("cardsGrid");
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const allItems = getItems();
+
+        const filtered = allItems.filter(function (item) {
+          const matchTab = item.category === currentTab;
+          const matchSearch =
+            !query ||
+            item.title.toLowerCase().includes(query) ||
+            item.tag.toLowerCase().includes(query) ||
+            item.prompt.toLowerCase().includes(query);
+          return matchTab && matchSearch;
+        });
+
+        document.getElementById("itemCount").textContent = filtered.length + " items";
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="empty-state">No items found in ' + escapeHtml(currentTab) + '.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(function (item) {
+            return (
+              '<article class="card">' +
+                '<div class="card-thumb-wrap">' +
+                  '<img class="card-thumb" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" />' +
+                  '<span class="card-badge">' + escapeHtml(item.category) + '</span>' +
+                  (isAdminUnlocked ? '<button type="button" class="card-del" data-del-id="' + item.id + '">✕</button>' : '') +
+                '</div>' +
+                '<div class="card-body">' +
+                  '<div class="card-title">' + escapeHtml(item.title) + '</div>' +
+                  '<div class="card-meta">' + escapeHtml(item.tag) + '</div>' +
+                  '<div class="prompt-preview">' + escapeHtml(item.prompt) + '</div>' +
+                  '<button type="button" class="copy-btn" data-copy-id="' + item.id + '">📋 Copy Prompt</button>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join("");
+      }
+
+      // Download button action (works in Browser & APK WebView)
+      document.getElementById("downloadLink").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = MEDIAFIRE_URL;
       });
 
-      document.getElementById("itemCount").textContent = `${filtered.length} items`;
+      // Bottom navigation action
+      document.getElementById("bottomNav").addEventListener("click", function (e) {
+        const btn = e.target.closest(".nav-item");
+        if (!btn) return;
+        document.querySelectorAll(".nav-item").forEach(function (el) {
+          el.classList.remove("active");
+        });
+        btn.classList.add("active");
+        currentTab = btn.getAttribute("data-tab");
+        document.getElementById("activeTabTitle").textContent = currentTab;
+        renderCards();
+      });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">No items found in ${currentTab}.</div>`;
-        return;
-      }
+      // Search input action
+      document.getElementById("searchInput").addEventListener("input", renderCards);
 
-      grid.innerHTML = filtered
-        .map(
-          item => `
-        <article class="card">
-          <div class="card-thumb-wrap">
-            <img class="card-thumb" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            <span class="card-badge">${escapeHtml(item.category)}</span>
-            ${isAdminUnlocked ? `<button class="card-del" onclick="deleteItem(${item.id})" title="Delete">✕</button>` : ""}
-          </div>
-          <div class="card-body">
-            <div class="card-title">${escapeHtml(item.title)}</div>
-            <div class="card-meta">${escapeHtml(item.tag)}</div>
-            <div class="prompt-preview">${escapeHtml(item.prompt)}</div>
-            <button class="copy-btn" onclick="copyPrompt(this, ${item.id})">
-              📋 Copy Prompt
-            </button>
-          </div>
-        </article>
-      `
-        )
-        .join("");
-    }
+      // Copy & Delete actions inside cards grid
+      document.getElementById("cardsGrid").addEventListener("click", function (e) {
+        const copyBtn = e.target.closest(".copy-btn");
+        if (copyBtn) {
+          const id = Number(copyBtn.getAttribute("data-copy-id"));
+          const item = getItems().find(function (x) { return x.id === id; });
+          if (item) copyText(item.prompt, copyBtn);
+          return;
+        }
 
-    function copyPrompt(btn, id) {
-      const item = getItems().find(x => x.id === id);
-      if (!item) return;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(item.prompt).then(() => showCopied(btn));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = item.prompt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showCopied(btn);
-      }
-    }
-
-    function showCopied(btn) {
-      const original = btn.innerHTML;
-      btn.classList.add("copied");
-      btn.innerHTML = "✅ Copied!";
-      setTimeout(() => {
-        btn.classList.remove("copied");
-        btn.innerHTML = original;
-      }, 1500);
-    }
-
-    function openAdminModal() {
-      document.getElementById("adminModal").classList.add("open");
-      if (isAdminUnlocked) {
-        document.getElementById("adminModalTitle").textContent = "Admin Panel (SV TECH)";
-        document.getElementById("adminLockBox").style.display = "none";
-        document.getElementById("adminPanelBox").style.display = "block";
-        document.getElementById("newCategory").value = currentTab;
-      } else {
-        document.getElementById("adminModalTitle").textContent = "Admin Lock";
-        document.getElementById("adminLockBox").style.display = "block";
-        document.getElementById("adminPanelBox").style.display = "none";
-        document.getElementById("passError").style.display = "none";
-        document.getElementById("adminPassInput").value = "";
-      }
-    }
-
-    function closeAdminModal() {
-      document.
+        const delBtn = e.target.closest(".card-del");
+        if (delBtn && isAdminUnlocked) {
+          const id = Number(delBtn.getAttribute("data-del-i
