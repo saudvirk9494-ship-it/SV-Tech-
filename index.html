@@ -3,427 +3,489 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SV TECH</title>
+  <title>SV TECH — App & Tools Hub</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070b1a;
+      --card: #101733;
+      --card-2: #162047;
+      --border: rgba(129, 140, 248, 0.25);
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --cyan: #06b6d4;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
     body {
-      width: 100%;
+      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 45%),
+                  radial-gradient(circle at top left, rgba(139, 92, 246, 0.22), transparent 50%),
+                  var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      background: linear-gradient(180deg, #0b1021 0%, #111833 55%, #090d1a 100%);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 14px;
+      padding: 16px;
     }
-    .top {
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(129, 140, 248, 0.25);
-      padding: 10px 12px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1, #06b6d4, #ec4899);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 16px;
-      color: #ffffff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .logo-box img {
-      width: 100%;
-      height: 100%;
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       object-fit: cover;
-      display: block;
+      border: 2px solid var(--cyan);
+      background: var(--card);
     }
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #ffffff, #67e8f9, #c4b5fd);
+
+    .brand h1 {
+      font-size: 1.35rem;
+      background: linear-gradient(90deg, #a5b4fc, #22d3ee, #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand-sub {
-      font-size: 11px;
-      color: #94a3b8;
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-    .btn {
-      padding: 9px 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #3b82f6);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .btn-green {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      color: #04130d;
-    }
-    .btn-red {
-      background: #dc2626;
-      color: #ffffff;
-    }
-    #adminPanel {
-      display: none;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .panel-row {
+
+    .actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      flex-wrap: wrap;
     }
-    .box-form {
-      display: none;
-      background: #131c38;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      padding: 12px;
+
+    .btn {
+      border: none;
       border-radius: 12px;
-      margin-bottom: 14px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-top: 6px;
-      margin-bottom: 10px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0b1021;
-      color: #ffffff;
-      font-size: 13px;
+
+    .btn:active {
+      transform: scale(0.98);
     }
-    .search {
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--violet), var(--cyan));
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .controls {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input, .field-input, .field-textarea {
       width: 100%;
-      padding: 12px 14px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      background: #131c38;
-      color: #ffffff;
-      margin-bottom: 12px;
-      font-size: 14px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      outline: none;
     }
+
+    .search-input:focus, .field-input:focus, .field-textarea:focus {
+      border-color: var(--cyan);
+    }
+
     .cats {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      padding-bottom: 4px;
     }
-    .cat {
-      flex-shrink: 0;
-      padding: 8px 14px;
+
+    .chip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: #131c38;
-      color: #cbd5e1;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      white-space: nowrap;
       cursor: pointer;
     }
-    .cat.active {
-      background: linear-gradient(135deg, #06b6d4, #6366f1);
-      color: #ffffff;
-      font-weight: 700;
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #fff;
       border-color: transparent;
     }
-    .active-bar {
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      color: #e0e7ff;
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
     }
+
     .card {
-      background: #131c38;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      padding: 14px;
-      border-radius: 14px;
-      margin-bottom: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
+
     .badge {
       display: inline-block;
-      font-size: 11px;
-      padding: 3px 9px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(6, 182, 212, 0.16);
       color: #67e8f9;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
       margin-bottom: 6px;
-      font-weight: 700;
     }
-    .code-area {
-      background: #070b17;
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 10px;
-      border-radius: 10px;
-      margin: 8px 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 12px;
-      color: #e2e8f0;
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
-    footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
+
+    .card-footer {
       display: flex;
-      justify-content: space-between;
+      gap: 8px;
       align-items: center;
-      color: #94a3b8;
-      font-size: 12px;
+      justify-content: space-between;
+    }
+
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-
-  <div class="top">
-    <div class="brand">
-      <div class="logo-box" id="logoBox">SV</div>
-      <div>
-        <div class="brand-title">SV TECH</div>
-        <div class="brand-sub">Prompts • Google Flow • AI Tools • CapCut</div>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="SV_Tech_icon_256kb.png" alt="SV TECH Logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>SV TECH</h1>
+          <p>Direct Downloads, AI & Creator Resources</p>
+        </div>
       </div>
-    </div>
-    <button type="button" class="btn btn-green" onclick="runApk()">Install APK</button>
+
+      <div class="actions">
+        <a id="directDownloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+          Direct Download
+        </a>
+        <button id="adminToggleBtn" class="btn btn-ghost" type="button">
+          Admin
+        </button>
+      </div>
+    </header>
+
+    <section id="adminPanel" class="admin-panel">
+      <h3>Admin Panel (Local Storage)</h3>
+      <div class="admin-grid">
+        <input id="itemTitle" class="field-input" type="text" placeholder="Item Title (e.g. SV TECH v1.0)" />
+        <input id="itemCategory" class="field-input" type="text" placeholder="Category (e.g. App, Tools, Templates)" />
+        <input id="itemUrl" class="field-input" type="url" placeholder="Direct Download / Link URL (https://...)" />
+        <textarea id="itemDesc" class="field-textarea" rows="2" placeholder="Short description..."></textarea>
+        <div class="actions">
+          <button id="addItemBtn" class="btn btn-primary" type="button">Save Item</button>
+          <button id="logoutAdminBtn" class="btn btn-ghost" type="button">Lock Admin</button>
+        </div>
+        <div id="adminStatus" class="status-msg"></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search apps, tools, or resources..." />
+      <div id="categoryChips" class="cats"></div>
+    </section>
+
+    <main id="itemsGrid" class="grid"></main>
   </div>
-
-  <!-- Admin Panel -->
-  <div id="adminPanel">
-    <strong>SV TECH Admin Unlocked</strong>
-    <div class="panel-row">
-      <button type="button" class="btn" onclick="toggleForm('addForm')">+ Add Item</button>
-      <button type="button" class="btn btn-red" onclick="closeAdmin()">Lock</button>
-    </div>
-  </div>
-
-  <!-- Add Item Form -->
-  <div id="addForm" class="box-form">
-    <h3>Add New Item</h3>
-    <input type="text" id="itemTitle" placeholder="Title" />
-    <select id="itemCat">
-      <option value="AI Photo Prompts">AI Photo Prompts</option>
-      <option value="AI Video Prompts">AI Video Prompts</option>
-      <option value="Google Flow">Google Flow</option>
-      <option value="AI Tools">AI Tools</option>
-      <option value="CapCut">CapCut</option>
-    </select>
-    <textarea id="itemBody" rows="4" placeholder="Prompt or Link"></textarea>
-    <button type="button" class="btn btn-green" onclick="saveNewItem()">Save Item</button>
-    <button type="button" class="btn btn-red" onclick="hideForms()">Cancel</button>
-  </div>
-
-  <!-- Search -->
-  <input type="search" id="searchBox" class="search" placeholder="Search prompts, Google Flow, AI tools, CapCut..." oninput="renderList()" />
-
-  <!-- Categories -->
-  <div class="cats">
-    <button type="button" class="cat active" onclick="setCat('All', this)">All</button>
-    <button type="button" class="cat" onclick="setCat('AI Photo Prompts', this)">AI Photo Prompts</button>
-    <button type="button" class="cat" onclick="setCat('AI Video Prompts', this)">AI Video Prompts</button>
-    <button type="button" class="cat" onclick="setCat('Google Flow', this)">Google Flow</button>
-    <button type="button" class="cat" onclick="setCat('AI Tools', this)">AI Tools</button>
-    <button type="button" class="cat" onclick="setCat('CapCut', this)">CapCut</button>
-  </div>
-
-  <div class="active-bar" id="activeBar">Active Category: All (0)</div>
-  <div id="itemsList"></div>
-
-  <footer>
-    <span>© 2026 SV TECH</span>
-    <button type="button" class="btn" id="footerAdminBtn" onclick="openAdminDirect()">Admin</button>
-  </footer>
 
   <script>
-    var PASS = "Saud194";
-    var LOGO_URL = "";
-    var selectedCategory = "All";
-    var adminActive = false;
-    var store = { items: [] };
+    const DIRECT_DOWNLOAD_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
+    const ADMIN_PASS = "Saud194";
+    const STORAGE_KEY = "sv_tech_items_v2";
 
-    if (LOGO_URL) {
-      document.getElementById("logoBox").innerHTML = '<img src="' + LOGO_URL + '" alt="SV TECH Logo" />';
-    }
-
-    try {
-      var raw = localStorage.getItem("sv_tech_data_v1");
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          store.items = Array.isArray(parsed.items) ? parsed.items : [];
-        }
+    const defaultItems = [
+      {
+        id: "sv-tech-apk-v1",
+        title: "SV TECH v1.0 APK",
+        category: "App",
+        description: "Download app-release.apk via MediaFire and tap the APK file after download to install.",
+        url: DIRECT_DOWNLOAD_URL
+      },
+      {
+        id: "capcut-creator",
+        title: "Beat-Sync & Editing Pack",
+        category: "Templates",
+        description: "Mobile-ready editing resources and creator templates curated by SV TECH.",
+        url: DIRECT_DOWNLOAD_URL
+      },
+      {
+        id: "ai-prompts",
+        title: "AI Prompts & Utility Hub",
+        category: "Tools",
+        description: "Quick prompts and mobile-first tools organized for fast daily workflows.",
+        url: DIRECT_DOWNLOAD_URL
       }
-    } catch (err) {}
+    ];
 
-    function persist() {
+    let isAdminUnlocked = false;
+    let activeCategory = "All";
+
+    const directDownloadBtn = document.getElementById("directDownloadBtn");
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const adminPanel = document.getElementById("adminPanel");
+    const logoutAdminBtn = document.getElementById("logoutAdminBtn");
+    const addItemBtn = document.getElementById("addItemBtn");
+    const adminStatus = document.getElementById("adminStatus");
+    const searchInput = document.getElementById("searchInput");
+    const categoryChips = document.getElementById("categoryChips");
+    const itemsGrid = document.getElementById("itemsGrid");
+
+    directDownloadBtn.href = DIRECT_DOWNLOAD_URL;
+
+    function getItems() {
       try {
-        localStorage.setItem("sv_tech_data_v1", JSON.stringify(store));
-      } catch (err) {}
-    }
-
-    function openAdminDirect() {
-      if (adminActive) {
-        document.getElementById("adminPanel").style.display = "block";
-        return;
-      }
-      var entered = window.prompt("Enter Admin Password:");
-      if (entered === null) return;
-      if (entered === PASS) {
-        adminActive = true;
-        document.getElementById("adminPanel").style.display = "block";
-        renderList();
-      } else {
-        window.alert("Wrong password");
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultItems));
+          return [...defaultItems];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultItems];
+      } catch {
+        return [...defaultItems];
       }
     }
 
-    function closeAdmin() {
-      adminActive = false;
-      document.getElementById("adminPanel").style.display = "none";
-      hideForms();
-      renderList();
+    function saveItems(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
-    function hideForms() {
-      document.getElementById("addForm").style.display = "none";
-    }
-
-    function toggleForm(id) {
-      hideForms();
-      document.getElementById(id).style.display = "block";
-      if (id === "addForm" && selectedCategory !== "All") {
-        document.getElementById("itemCat").value = selectedCategory;
-      }
-    }
-
-    function saveNewItem() {
-      var title = document.getElementById("itemTitle").value.trim();
-      var cat = document.getElementById("itemCat").value;
-      var body = document.getElementById("itemBody").value.trim();
-      if (!title || !body) {
-        window.alert("Please enter both Title and Prompt/Link");
-        return;
-      }
-      store.items.unshift({
-        id: String(Date.now()),
-        title: title,
-        cat: cat,
-        body: body
+    function renderCategories(items) {
+      const cats = ["All", ...new Set(items.map((i) => i.category).filter(Boolean))];
+      categoryChips.innerHTML = "";
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          render();
+        };
+        categoryChips.appendChild(btn);
       });
-      persist();
-      document.getElementById("itemTitle").value = "";
-      document.getElementById("itemBody").value = "";
-      hideForms();
-      renderList();
-      window.alert("Item Added");
     }
 
-    function runApk() {
-      window.alert("APK will be added later");
-    }
+    function renderItems(items) {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
 
-    function removeItem(id) {
-      var updated = [];
-      for (var i = 0; i < store.items.length; i++) {
-        if (store.items[i].id !== id) updated.push(store.items[i]);
-      }
-      store.items = updated;
-      persist();
-      renderList();
-    }
-
-    function setCat(cat, btn) {
-      selectedCategory = cat;
-      var allButtons = document.querySelectorAll(".cat");
-      for (var i = 0; i < allButtons.length; i++) {
-        allButtons[i].classList.remove("active");
-      }
-      if (btn) btn.classList.add("active");
-      renderList();
-    }
-
-    function copyContent(idx) {
-      var item = store.items[idx];
-      if (!item) return;
-      var text = item.body;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          window.alert("Copied");
-        }, function () {
-          window.prompt("Copy text:", text);
-        });
-      } else {
-        window.prompt("Copy text:", text);
-      }
-    }
-
-    function cleanText(val) {
-      return String(val || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderList() {
-      var q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
-      var shown = [];
-
-      for (var i = 0; i < store.items.length; i++) {
-        var it = store.items[i];
-        var catOk = (selectedCategory === "All" || it.cat === selectedCategory);
-        var qOk = (!q || it.title.toLowerCase().indexOf(q) !== -1 || it.body.toLowerCase().indexOf(q) !== -1);
-        if (catOk && qOk) {
-          shown.push({ item: it, index: i });
-        }
-      }
-
-      document.getElementById("activeBar").textContent = "Active Category: " + selectedCategory + " (" + shown.length + ")";
-
-      if (shown.length === 0) {
-        document.getElementById("itemsList").innerHTML = "<div class='card'>No items found.</div>";
+      itemsGrid.innerHTML = "";
+      if (!filtered.length) {
+        itemsGrid.innerHTML = '<p style="color: var(--muted);">No matching items found.</p>';
         return;
       }
 
-      var output = "";
-      for (var j = 0; j < shown.length; j++) {
-        var entry = shown[j];
-        var item = entry.item;
-        output += "<div class='card'>";
-        output += "<span class='badge'>" + cleanText(item.cat) + "</span>";
-        output += "<h3>" + cleanText(item.title) + "</h3>";
-        output += "<div class='code-area'>" + cleanText(item.body) + "</div>";
-        output += "<button type='button' class='btn' onclick='copyContent(" + entry.index + ")'>Copy</button>";
-        if (adminActive) {
-          output += " <button type='button' class='btn btn-red' onclick='removeItem(\"" + cleanText(item.id) + "\")'>Delete</button>";
-        }
-        output += "</div>";
-      }
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${escapeHtml(item.category || "General")}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="${escapeAttr(item.url || DIRECT_DOWNLOAD_URL)}" target="_blank" rel="noopener noreferrer">
+              Download
+            </a>
+            ${isAdminUnlocked ? `<button class="del-btn" data-id="${escapeAttr(item.id)}" type="button">Delete</button>` : ""}
+          </div>
+        `;
+        itemsGrid.appendChild(card);
+      });
 
-      document.getElementById("itemsList").innerHTML = output;
+      if (isAdminUnlocked) {
+        itemsGrid.querySelectorAll(".del-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-id");
+            const next = getItems().filter((x) => x.id !== id);
+            saveItems(next);
+            render();
+          };
+        });
+      }
     }
 
-    renderList();
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    }
+
+    function render() {
+      const items = getItems();
+      renderCategories(items);
+      renderItems(items);
+    }
+
+    adminToggleBtn.onclick = () => {
+      if (isAdminUnlocked) {
+        adminPanel.classList.toggle("open");
+        return;
+      }
+      const entered = prompt("Enter Admin Password:");
+      if (entered === null) return;
+      if (entered === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        adminPanel.classList.add("open");
+        adminStatus.textContent = "Admin unlocked.";
+        render();
+      } else {
+        alert("Incorrect password.");
+      }
+    };
+
+    logoutAdminBtn.onclick = () => {
+      isAdminUnlocked = false;
+      adminPanel.classList.remove("open");
+      adminStatus.textContent = "";
+      render();
+    };
+
+    addItemBtn.onclick = () => {
+      if (!isAdminUnlocked) return;
+      const title = document.getElementById("itemTitle").value.trim();
+      const category = document.getElementById("itemCategory").value.trim() || "General";
+      const url = document.getElementById("itemUrl").value.trim() || DIRECT_DOWNLOAD_URL;
+      const description = document.getElementById("itemDesc").value.trim() || "Direct download resource.";
+
+      if (!title) {
+        adminStatus.textContent = "Please enter a title.";
+        return;
+      }
+
+      const items = getItems();
+      items.unshift({
+        id: "item_" + Date.now(),
+        title,
+        category,
+        description,
+        url
+      });
+      saveItems(items);
+
+      document.getElementById("itemTitle").value = "";
+      document.getElementById("itemCategory").value = "";
+      document.getElementById("itemUrl").value = "";
+      document.getElementById("itemDesc").value = "";
+      adminStatus.textContent = "Item saved to localStorage.";
+      render();
+    };
+
+    searchInput.addEventListener("input", render);
+    render();
   </script>
 </body>
 </html>
