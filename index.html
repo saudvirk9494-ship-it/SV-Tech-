@@ -2,451 +2,723 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SV TECH — AI Prompts, Google Flow, AI Tools & CapCut Hub</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card: #121a2d;
-      --border: #24324d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #070913;
+      --surface: #11162a;
+      --surface-2: #171e38;
+      --text: #f4f7ff;
+      --muted: #9aa6c7;
+      --border: rgba(255, 255, 255, 0.09);
+      --primary: #7c5cff;
+      --primary-2: #00d4ff;
+      --accent: #ff4ecd;
+      --success: #10b981;
+      --danger: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(0, 212, 255, 0.16), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Admin Top Bar */
+    .admin-bar {
+      display: none;
+      width: 100%;
+      background: linear-gradient(90deg, #4c1d95, #831843);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-bar.active {
+      display: block;
+    }
+
+    .admin-bar-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #060813;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #04130d;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Navbar */
     header {
-      background: linear-gradient(135deg, #1e1b4b, #4c1d95, #0f172a);
-      padding: 15px 18px;
+      width: 100%;
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .nav { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      background: linear-gradient(135deg, #06b6d4, #ec4899, #f59e0b);
-      color: #fff; font-weight: 900; padding: 8px 13px; border-radius: 12px; font-size: 1.15rem;
-    }
-    .brand h1 { font-size: 1.3rem; background: linear-gradient(90deg, #38bdf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .brand p { font-size: 0.74rem; color: var(--muted); }
-
-    .apk-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 999px;
-      font-weight: 700; font-size: 0.85rem; box-shadow: 0 4px 14px rgba(16,185,129,0.35);
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero { max-width: 1180px; margin: 22px auto 12px; padding: 0 16px; text-align: center; }
-    .hero h2 { font-size: 1.6rem; margin-bottom: 6px; background: linear-gradient(90deg, #38bdf8, #c084fc, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-
-    .search-wrap { max-width: 580px; margin: 0 auto 18px; }
-    .search-wrap input {
-      width: 100%; padding: 13px 18px; border-radius: 14px; border: 1px solid var(--border);
-      background: var(--card); color: #fff; font-size: 0.95rem; outline: none;
+    .nav {
+      width: 100%;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .search-wrap input:focus { border-color: #818cf8; }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      padding: 24px 16px 14px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: clamp(24px, 6.5vw, 38px);
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      width: 100%;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 auto 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Categories */
     .cats {
-      max-width: 1180px; margin: 0 auto 22px; padding: 0 16px;
-      display: flex; gap: 9px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none;
+      width: 100%;
+      padding: 8px 16px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      padding: 9px 15px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--card); color: #fff; font-weight: 600; font-size: 0.84rem;
-      white-space: nowrap; cursor: pointer;
-    }
-    .cat-btn.active { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; }
 
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #060813;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    /* Grid */
     .grid {
-      max-width: 1180px; width: 100%; margin: 0 auto 36px; padding: 0 16px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 18px; flex: 1;
+      width: 100%;
+      padding: 6px 16px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .media-box { width: 100%; height: 195px; background: #070a12; position: relative; overflow: hidden; }
-    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tag {
-      position: absolute; top: 10px; left: 10px; background: rgba(9,13,22,0.85);
-      color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.15);
-    }
-
-    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card-title { font-size: 1.02rem; font-weight: 700; }
-    .card-text {
-      background: #090d16; border: 1px solid #1e293b; padding: 10px; border-radius: 10px;
-      font-size: 0.83rem; color: #cbd5e1; max-height: 90px; overflow-y: auto; line-height: 1.45; word-break: break-word;
-    }
-    .actions { margin-top: auto; display: flex; gap: 8px; }
-    .btn {
-      flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: 700;
-      font-size: 0.84rem; color: #fff; cursor: pointer; text-decoration: none; text-align: center;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-    }
-    .btn.link-btn { background: linear-gradient(135deg, #ec4899, #f43f5e); }
-    .btn-del { padding: 10px 12px; border: none; border-radius: 10px; background: #ef4444; color: #fff; font-weight: 700; cursor: pointer; display: none; }
-    body.admin-on .btn-del { display: inline-block; }
-
-    .admin-bar {
-      display: none; background: linear-gradient(90deg, #7c3aed, #db2777);
-      padding: 10px 14px; text-align: center; font-weight: 700; font-size: 0.88rem;
-    }
-    body.admin-on .admin-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .admin-bar button { border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; background: #fff; color: #111; }
-
-    footer { background: #060911; border-top: 1px solid #1e293b; padding: 22px 16px; text-align: center; color: var(--muted); font-size: 0.84rem; }
-    .footer-box { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .secret-btn {
-      display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
-      background: rgba(255,255,255,0.04); color: #475569; font-size: 11px; cursor: pointer; margin-left: 5px; user-select: none;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(23, 30, 56, 0.92), rgba(15, 20, 40, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .modal-bg.open { display: flex; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.16);
+      color: #c4b5fd;
+      border: 1px solid rgba(124, 92, 255, 0.3);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .prompt-box {
+      width: 100%;
+      background: #090c18;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #dbeafe;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding: 20px 16px 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .secret-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-left: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 12, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
     .modal {
-      background: #121a2d; border: 1px solid #334155; border-radius: 18px;
-      width: 100%; max-width: 460px; padding: 20px; max-height: 90vh; overflow-y: auto;
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
     }
-    .modal h3 { margin-bottom: 12px; color: #38bdf8; }
-    .field { margin-bottom: 12px; text-align: left; }
-    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+
+    .modal h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
     .field input, .field select, .field textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155;
-      background: #090d16; color: #fff; font-size: 0.9rem;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
     }
-    .modal-actions { display: flex; gap: 10px; margin-top: 12px; }
-    .save-btn { flex: 1; padding: 10px; border: none; border-radius: 10px; background: #10b981; color: #fff; font-weight: 700; cursor: pointer; }
-    .cancel-btn { padding: 10px 14px; border: none; border-radius: 10px; background: #334155; color: #fff; cursor: pointer; }
-    .empty { grid-column: 1 / -1; text-align: center; padding: 36px 14px; color: var(--muted); }
+
+    .field textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #04130d;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 300;
+      opacity: 0;
+      transition: 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
 
-  <div class="admin-bar">
-    <span>SV TECH Admin</span>
-    <button onclick="openModal('addModal')">+ Add Item</button>
-    <button onclick="openModal('apkModal')">Update APK Link</button>
-    <button onclick="lockPanel()" style="background:#111;color:#fff;">Lock</button>
+  <!-- Admin Bar -->
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-bar-inner">
+      <div class="admin-title">SV TECH Admin</div>
+      <div class="admin-actions">
+        <button class="btn btn-primary" onclick="openItemModal()">+ Add Item</button>
+        <button class="btn btn-success" onclick="openApkModal()">Update APK Link</button>
+        <button class="btn btn-danger" onclick="logoutAdmin()">Lock</button>
+      </div>
+    </div>
   </div>
 
+  <!-- Header -->
   <header>
     <div class="nav">
-      <div class="brand">
-        <div class="logo">SV</div>
+      <a class="brand" href="#">
+        <div class="logo-badge">SV</div>
         <div class="brand-text">
           <h1>SV TECH</h1>
           <p>AI Prompts • Google Flow • AI Tools • CapCut Hub</p>
         </div>
-      </div>
-      <a class="apk-btn" href="#" onclick="downloadApk(event)">⬇ Download App (APK)</a>
+      </a>
+      <a class="btn btn-success" id="topApkBtn" href="#download-apk" onclick="handleApkClick(event)">
+        ↓ APK
+      </a>
     </div>
   </header>
 
+  <!-- Hero -->
   <section class="hero">
-    <h2>Create Viral Photos, Videos & Edits Free</h2>
-    <p>Copy ready-to-use AI prompts, explore Google Flow, find AI tools, and grab CapCut templates, filters & songs.</p>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search prompts, Google Flow, AI tools, CapCut..." oninput="renderItems()" />
+    <h2>Create Viral Photos, Videos &amp; Edits Free</h2>
+    <p>Copy ready-to-use AI prompts, explore Google Flow, find AI tools, and grab CapCut templates, filters &amp; songs.</p>
+    <div class="search-box">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search prompts, Google Flow, AI tools, CapCut..." oninput="renderItems()" />
     </div>
   </section>
 
-  <div class="cats">
-    <button class="cat-btn active" onclick="filterCat('ALL', this)">All</button>
-    <button class="cat-btn" onclick="filterCat('Photo Prompts', this)">AI Photo Prompts</button>
-    <button class="cat-btn" onclick="filterCat('Video Prompts', this)">AI Video Prompts</button>
-    <button class="cat-btn" onclick="filterCat('Google Flow', this)">Google Flow</button>
-    <button class="cat-btn" onclick="filterCat('AI Tools', this)">AI Tools</button>
-    <button class="cat-btn" onclick="filterCat('CapCut', this)">CapCut Templates, Filters & Songs</button>
+  <!-- Categories -->
+  <div class="cats" id="categoryTabs">
+    <button class="cat-btn active" data-cat="All" onclick="selectCategory('All', this)">All</button>
+    <button class="cat-btn" data-cat="AI Photo Prompts" onclick="selectCategory('AI Photo Prompts', this)">AI Photo Prompts</button>
+    <button class="cat-btn" data-cat="AI Video Prompts" onclick="selectCategory('AI Video Prompts', this)">AI Video Prompts</button>
+    <button class="cat-btn" data-cat="Google Flow" onclick="selectCategory('Google Flow', this)">Google Flow</button>
+    <button class="cat-btn" data-cat="AI Tools" onclick="selectCategory('AI Tools', this)">AI Tools</button>
+    <button class="cat-btn" data-cat="CapCut Templates, Filters & Songs" onclick="selectCategory('CapCut Templates, Filters & Songs', this)">CapCut Templates, Filters &amp; Songs</button>
   </div>
 
-  <main class="grid" id="grid">
-    <div class="empty">Loading SV TECH...</div>
-  </main>
+  <!-- Items Grid -->
+  <main class="grid" id="itemsGrid"></main>
 
+  <!-- Footer -->
   <footer>
-    <div class="footer-box">
-      <a class="apk-btn" href="#" onclick="downloadApk(event)">⬇ Download SV TECH APK</a>
-      <div>
-        © 2026 SV TECH — Free for Everyone
-        <span class="secret-btn" onclick="openModal('passModal')">•</span>
-      </div>
+    <div>
+      © 2026 SV TECH — Free for Everyone
+      <span class="secret-dot" title="Admin" onclick="openLoginModal()"></span>
     </div>
   </footer>
 
-  <!-- Passcode Modal -->
-  <div class="modal-bg" id="passModal">
-    <div class="modal" style="max-width:330px;">
-      <h3>Enter Passcode</h3>
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>Admin Access</h3>
       <div class="field">
-        <input type="password" id="passInput" placeholder="Passcode" />
+        <label for="adminPassInput">Password</label>
+        <input type="password" id="adminPassInput" placeholder="Enter admin password" />
       </div>
-      <div class="modal-actions">
-        <button class="save-btn" onclick="checkPass()">Unlock</button>
-        <button class="cancel-btn" onclick="closeModal('passModal')">Close</button>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('loginModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="verifyAdmin()">Unlock</button>
       </div>
     </div>
   </div>
 
-  <!-- Add Item Modal -->
-  <div class="modal-bg" id="addModal">
+  <!-- Add / Edit Item Modal -->
+  <div class="modal-backdrop" id="itemModal">
     <div class="modal">
-      <h3>Add New Item</h3>
+      <h3 id="itemModalTitle">Add New Item</h3>
+      <input type="hidden" id="editItemId" />
       <div class="field">
-        <label>Category</label>
-        <select id="itemCat">
-          <option value="Photo Prompts">Photo Prompts</option>
-          <option value="Video Prompts">Video Prompts</option>
+        <label for="itemTitle">Title</label>
+        <input type="text" id="itemTitle" placeholder="e.g. Cinematic Neon Portrait Prompt" />
+      </div>
+      <div class="field">
+        <label for="itemCategory">Category</label>
+        <select id="itemCategory">
+          <option value="AI Photo Prompts">AI Photo Prompts</option>
+          <option value="AI Video Prompts">AI Video Prompts</option>
           <option value="Google Flow">Google Flow</option>
           <option value="AI Tools">AI Tools</option>
-          <option value="CapCut">CapCut (Filters / Songs / Templates)</option>
+          <option value="CapCut Templates, Filters & Songs">CapCut Templates, Filters &amp; Songs</option>
         </select>
       </div>
       <div class="field">
-        <label>Title (What output it makes)</label>
-        <input type="text" id="itemTitle" placeholder="e.g., 3D Cartoon Character Prompt" />
+        <label for="itemDesc">Short Description</label>
+        <input type="text" id="itemDesc" placeholder="Short note or usage tip..." />
       </div>
       <div class="field">
-        <label>Prompt OR Tool / CapCut Link</label>
-        <textarea id="itemContent" rows="4" placeholder="Paste prompt or https:// link..."></textarea>
+        <label for="itemContent">Prompt / Link / Template Details</label>
+        <textarea id="itemContent" placeholder="Paste prompt text, Google Flow workflow, tool URL, or CapCut link..."></textarea>
       </div>
-      <div class="field">
-        <label>Result Preview Image or Video Link (Optional)</label>
-        <input type="text" id="itemMedia" placeholder="https://... (image or .mp4 link)" />
-      </div>
-      <div class="modal-actions">
-        <button class="save-btn" id="saveItemBtn" onclick="addItem()">Save</button>
-        <button class="cancel-btn" onclick="closeModal('addModal')">Cancel</button>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('itemModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveItem()">Save Item</button>
       </div>
     </div>
   </div>
 
   <!-- APK Link Modal -->
-  <div class="modal-bg" id="apkModal">
+  <div class="modal-backdrop" id="apkModal">
     <div class="modal">
-      <h3>Update APK Download Link</h3>
+      <h3>Update SV TECH APK Link</h3>
       <div class="field">
-        <label>APK Direct Link</label>
-        <input type="text" id="apkInput" placeholder="https://..." />
+        <label for="apkUrlInput">Direct APK Download URL</label>
+        <input type="url" id="apkUrlInput" placeholder="https://example.com/sv-tech.apk" />
       </div>
-      <div class="modal-actions">
-        <button class="save-btn" onclick="saveApk()">Save Link</button>
-        <button class="cancel-btn" onclick="closeModal('apkModal')">Cancel</button>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('apkModal')">Cancel</button>
+        <button class="btn btn-success" onclick="saveApkLink()">Save APK Link</button>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
     const GITHUB_OWNER = "saudvirk9494-ship-it";
     const GITHUB_REPO = "SV-Tech-";
+    const DATA_FILE_PATH = "data.json";
+    const ADMIN_PASS = "Saud194";
     const GITHUB_TOKEN = "YOUR_GITHUB_TOKEN";
-    const DATA_FILE = "data.json";
-    const PASSCODE = "Saud194";
 
-    let siteData = { apkUrl: "", posts: [] };
-    let fileSha = "";
-    let activeCat = "ALL";
+    let state = {
+      apkUrl: "",
+      items: []
+    };
 
-    window.addEventListener("DOMContentLoaded", loadData);
+    let fileSha = null;
+    let isAdmin = false;
+    let activeCategory = "All";
 
-    async function loadData() {
-      const grid = document.getElementById("grid");
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.background = isError ? "#ef4444" : "#10b981";
+      el.style.color = isError ? "#ffffff" : "#04130d";
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    async function loadDataFromGitHub() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE}?t=${Date.now()}`);
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Failed to fetch data.json");
         const json = await res.json();
-        fileSha = json.sha || "";
+        fileSha = json.sha;
         const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
-        siteData = JSON.parse(decoded);
-        document.getElementById("apkInput").value = siteData.apkUrl || "";
-        renderItems();
-      } catch (e) {
-        grid.innerHTML = `<div class="empty">Add your GitHub token in code and ensure data.json exists in your repo.</div>`;
+        const parsed = JSON.parse(decoded);
+        state = {
+          apkUrl: parsed.apkUrl || "",
+          items: Array.isArray(parsed.items) ? parsed.items : []
+        };
+      } catch (err) {
+        console.warn(err);
       }
+      renderItems();
     }
 
-    async function saveToGitHub() {
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(siteData, null, 2))));
-      const body = {
-        message: "Update SV TECH data",
-        content: encoded,
-        sha: fileSha
-      };
-      const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE}`, {
-        method: "PUT",
-        headers: {
-          "Authorization": `Bearer ${GITHUB_TOKEN}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) throw new Error("GitHub save failed. Check Token and Repo settings.");
-      const updated = await res.json();
-      fileSha = updated.content.sha;
-    }
-
-    function downloadApk(e) {
-      e.preventDefault();
-      if (!siteData.apkUrl) {
-        alert("APK link will be available soon!");
+    async function saveDataToGitHub(successMessage = "Saved!") {
+      if (!GITHUB_TOKEN || GITHUB_TOKEN === "YOUR_GITHUB_TOKEN") {
+        renderItems();
+        showToast("Updated locally. Add GITHUB_TOKEN in index.html to save online.", true);
         return;
       }
-      window.open(siteData.apkUrl, "_blank");
+
+      try {
+        const metaRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}?t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${GITHUB_TOKEN}` }
+        });
+        if (metaRes.ok) {
+          const metaJson = await metaRes.json();
+          fileSha = metaJson.sha;
+        }
+
+        const contentStr = JSON.stringify(state, null, 2);
+        const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
+
+        const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${GITHUB_TOKEN}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update SV TECH data.json via Admin Panel",
+            content: base64Content,
+            sha: fileSha || undefined
+          })
+        });
+
+        if (!putRes.ok) throw new Error("GitHub API error");
+        const putJson = await putRes.json();
+        fileSha = putJson.content.sha;
+        renderItems();
+        showToast(successMessage);
+      } catch (err) {
+        console.error(err);
+        showToast("Save failed. Check token permissions.", true);
+      }
     }
 
-    function filterCat(cat, btn) {
-      activeCat = cat;
+    function openLoginModal() {
+      if (isAdmin) {
+        document.getElementById("adminBar").classList.add("active");
+        return;
+      }
+      document.getElementById("adminPassInput").value = "";
+      openModal("loginModal");
+    }
+
+    function verifyAdmin() {
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === ADMIN_PASS) {
+        isAdmin = true;
+        closeModal("loginModal");
+        document.getElementById("adminBar").classList.add("active");
+        renderItems();
+        showToast("Admin unlocked");
+      } else {
+        showToast("Wrong password", true);
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("adminBar").classList.remove("active");
+      renderItems();
+      showToast("Admin locked");
+    }
+
+    function selectCategory(cat, btn) {
+      activeCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderItems();
     }
 
-    function renderItems() {
-      const grid = document.getElementById("grid");
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const list = (siteData.posts || []).filter(p => {
-        const catOk = activeCat === "ALL" || p.category === activeCat;
-        const qOk = p.title.toLowerCase().includes(q) || p.content.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">No items found yet.</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(p => {
-        const isLink = p.content.trim().startsWith("http://") || p.content.trim().startsWith("https://");
-        const isVid = p.media && /\.(mp4|webm|mov)$/i.test(p.media);
-        const mediaHtml = p.media
-          ? (isVid ? `<video src="${esc(p.media)}" autoplay loop muted playsinline></video>` : `<img src="${esc(p.media)}" alt="${esc(p.title)}" loading="lazy" />`)
-          : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-weight:700;">SV TECH PREVIEW</div>`;
-
-        const actionHtml = isLink
-          ? `<a class="btn link-btn" href="${esc(p.content.trim())}" target="_blank">Open / Download</a>`
-          : `<button class="btn" onclick="copyPrompt('${p.id}', this)">Copy Prompt</button>`;
-
-        return `
-          <div class="card">
-            <div class="media-box">
-              <span class="tag">${esc(p.category)}</span>
-              ${mediaHtml}
-            </div>
-            <div class="card-body">
-              <div class="card-title">${esc(p.title)}</div>
-              <div class="card-text">${esc(p.content)}</div>
-              <div class="actions">
-                ${actionHtml}
-                <button class="btn-del" onclick="deleteItem('${p.id}')">Delete</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function copyPrompt(id, btn) {
-      const item = siteData.posts.find(x => x.id === id);
-      if (!item) return;
-      navigator.clipboard.writeText(item.content).then(() => {
-        const prev = btn.innerText;
-        btn.innerText = "Copied! ✓";
-        btn.style.background = "#10b981";
-        setTimeout(() => { btn.innerText = prev; btn.style.background = ""; }, 1500);
-      });
-    }
-
-    function openModal(id) {
-      if (id === "passModal") document.getElementById("passInput").value = "";
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function checkPass() {
-      if (document.getElementById("passInput").value === PASSCODE) {
-        document.body.classList.add("admin-on");
-        closeModal("passModal");
+    function openItemModal(item = null) {
+      if (!isAdmin) return;
+      if (item) {
+        document.getElementById("itemModalTitle").textContent = "Edit Item";
+        document.getElementById("editItemId").value = item.id;
+        document.getElementById("itemTitle").value = item.title || "";
+        document.getElementById("itemCategory").value = item.category || "AI Photo Prompts";
+        document.getElementById("itemDesc").value = item.description || "";
+        document.getElementById("itemContent").value = item.content || "";
       } else {
-        alert("Wrong passcode!");
-      }
-    }
-
-    function lockPanel() {
-      document.body.classList.remove("admin-on");
-    }
-
-    async function addItem() {
-      const category = document.getElementById("itemCat").value;
-      const title = document.getElementById("itemTitle").value.trim();
-      const content = document.getElementById("itemContent").value.trim();
-      const media = document.getElementById("itemMedia").value.trim();
-
-      if (!title || !content) return alert("Please enter Title and Prompt/Link.");
-
-      const btn = document.getElementById("saveItemBtn");
-      btn.disabled = true;
-      btn.innerText = "Saving...";
-
-      try {
-        siteData.posts.unshift({
-          id: String(Date.now()),
-          category,
-          title,
-          content,
-          media
-        });
-        await saveToGitHub();
+        document.getElementById("itemModalTitle").textContent = "Add New Item";
+        document.getElementById("editItemId").value = "";
         document.getElementById("itemTitle").value = "";
+        document.getElementById("itemCategory").value = activeCategory === "All" ? "AI Photo Prompts" : activeCategory;
+        document.getElementById("itemDesc").value = "";
         document.getElementById("itemContent").value = "";
-        document.getElementById("itemMedia").value = "";
-        closeModal("addModal");
-        renderItems();
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Save";
       }
+      openModal("itemModal");
     }
 
-    async function deleteItem(id) {
-      if (!confirm("Delete this item?")) return;
-      try {
-        siteData.posts = siteData.posts.filter(x => x.id !== id);
-        await saveToGitHub();
-        renderItems();
-      } catch (err) {
-        alert(err.message);
-      }
-    }
+    async function saveItem() {
+      const id = document.getElementById("editItemId").value;
+      const title = document.getElementById("itemTitle").value.trim();
+      const category = document.getElementById("itemCategory").value;
+      const description = document.getElementById("itemDesc").value.trim();
+      const content = document.getElementById("itemContent").value.trim();
 
-    async function saveApk() {
-      try {
-        siteData.apkUrl = document.getElementById("apkInput").value.trim();
-        await saveToGitHub();
-        closeModal("apkModal");
-        alert("APK link updated!");
-      } catch (err) {
-        alert(err.message);
-      }
-    }
-
-    function esc(str) {
-      const d = document.createElement("div");
-      d.innerText = str || "";
-      return d.innerHTML;
-    }
-  </script>
-</body>
-</html>
+ 
