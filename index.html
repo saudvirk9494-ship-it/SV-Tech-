@@ -2,741 +2,428 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SV TECH — AI Prompts, Google Flow, AI Tools & CapCut Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SV TECH</title>
   <style>
-    :root {
-      --bg: #070913;
-      --surface: #11162a;
-      --surface-2: #171e38;
-      --text: #f4f7ff;
-      --muted: #9aa6c7;
-      --border: rgba(255, 255, 255, 0.09);
-      --primary: #7c5cff;
-      --primary-2: #00d4ff;
-      --accent: #ff4ecd;
-      --success: #10b981;
-      --danger: #ef4444;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
       width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(0, 212, 255, 0.16), transparent 35%),
-        var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.5;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0b1021 0%, #111833 55%, #090d1a 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 14px;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Admin Top Bar */
-    .admin-bar {
-      display: none;
-      width: 100%;
-      background: linear-gradient(90deg, #4c1d95, #831843);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 10px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 120;
-    }
-
-    .admin-bar.active {
-      display: block;
-    }
-
-    .admin-bar-inner {
-      width: 100%;
+    .top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .admin-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .admin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #060813;
-      border: none;
-      font-weight: 700;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #04130d;
-      border: none;
-      font-weight: 700;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    /* Navbar */
-    header {
-      width: 100%;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 9, 19, 0.88);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      width: 100%;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 14px;
       gap: 10px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
     }
-
-    .logo-badge {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-2));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 15px;
-      color: #fff;
-    }
-
-    .brand-text h1 {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-text p {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-right {
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4, #ec4899);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #ffffff;
+      overflow: hidden;
       flex-shrink: 0;
     }
-
-    /* Hero */
-    .hero {
+    .logo-box img {
       width: 100%;
-      padding: 22px 16px 12px;
-      text-align: center;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-
-    .hero h2 {
-      font-size: clamp(22px, 6.2vw, 36px);
-      line-height: 1.2;
-      font-weight: 900;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #67e8f9, #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    .hero p {
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .btn {
+      padding: 9px 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #04130d;
+    }
+    .btn-red {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    #adminPanel {
+      display: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .panel-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .box-form {
+      display: none;
+      background: #131c38;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    input, select, textarea {
       width: 100%;
-      color: var(--muted);
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1021;
+      color: #ffffff;
       font-size: 13px;
-      margin: 0 auto 14px;
     }
-
-    .search-box {
+    .search {
       width: 100%;
-      margin: 0 auto;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: #131c38;
+      color: #ffffff;
+      margin-bottom: 12px;
       font-size: 14px;
-      outline: none;
     }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
-    /* Instant Active Categories */
-    .cats-wrap {
-      width: 100%;
-      padding: 8px 16px 6px;
-    }
-
     .cats {
-      width: 100%;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
-
-    .cats::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-btn {
+    .cat {
       flex-shrink: 0;
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #131c38;
+      color: #cbd5e1;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-
-    .cat-btn:active {
-      transform: scale(0.96);
-    }
-
-    .cat-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #060813;
+    .cat.active {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      color: #ffffff;
+      font-weight: 700;
       border-color: transparent;
-      font-weight: 800;
-      box-shadow: 0 4px 16px rgba(124, 92, 255, 0.35);
     }
-
-    .active-cat-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      margin-top: 6px;
-      border-radius: 12px;
-      background: rgba(124, 92, 255, 0.12);
-      border: 1px solid rgba(124, 92, 255, 0.28);
-      font-size: 12px;
-      color: #e9d5ff;
-    }
-
-    .active-cat-name {
-      font-weight: 700;
-    }
-
-    /* Grid */
-    .grid {
-      width: 100%;
-      padding: 10px 16px 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .card {
-      width: 100%;
-      background: linear-gradient(180deg, rgba(23, 30, 56, 0.94), rgba(15, 20, 40, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(124, 92, 255, 0.18);
-      color: #c4b5fd;
-      border: 1px solid rgba(124, 92, 255, 0.32);
-    }
-
-    .card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      word-break: break-word;
-    }
-
-    .card-desc {
+    .active-bar {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
       font-size: 13px;
-      color: var(--muted);
-      word-break: break-word;
+      color: #e0e7ff;
     }
-
-    .prompt-box {
-      width: 100%;
-      background: #090c18;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      color: #dbeafe;
+    .card {
+      background: #131c38;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .code-area {
+      background: #070b17;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 8px 0;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 170px;
-      overflow-y: auto;
+      font-size: 12px;
+      color: #e2e8f0;
     }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-size: 14px;
-      background: rgba(17, 22, 42, 0.6);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-    }
-
-    /* Footer */
     footer {
-      width: 100%;
-      border-top: 1px solid var(--border);
-      padding: 20px 16px 32px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-    }
-
-    .footer-admin-btn {
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      color: #94a3b8;
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 12, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 200;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .modal h3 {
-      font-size: 17px;
-      margin-bottom: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .field textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #10b981;
-      color: #04130d;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      z-index: 300;
-      opacity: 0;
-      transition: 0.25s ease;
-      max-width: 90%;
-      text-align: center;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
     }
   </style>
 </head>
 <body>
 
-  <!-- Admin Top Bar -->
-  <div class="admin-bar" id="adminBar">
-    <div class="admin-bar-inner">
-      <div class="admin-title">SV TECH Admin</div>
-      <div class="admin-actions">
-        <button type="button" class="btn btn-primary" onclick="openItemModal()">+ Add Item</button>
-        <button type="button" class="btn btn-success" onclick="openApkModal()">Update APK Link</button>
-        <button type="button" class="btn btn-danger" onclick="logoutAdmin()">Lock</button>
+  <div class="top">
+    <div class="brand">
+      <div class="logo-box" id="logoBox">SV</div>
+      <div>
+        <div class="brand-title">SV TECH</div>
+        <div class="brand-sub">Prompts • Google Flow • AI Tools • CapCut</div>
       </div>
+    </div>
+    <button type="button" class="btn btn-green" onclick="runApk()">Install APK</button>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel">
+    <strong>SV TECH Admin Unlocked</strong>
+    <div class="panel-row">
+      <button type="button" class="btn" onclick="toggleForm('addForm')">+ Add Item</button>
+      <button type="button" class="btn btn-red" onclick="closeAdmin()">Lock</button>
     </div>
   </div>
 
-  <!-- Header -->
-  <header>
-    <div class="nav">
-      <a class="brand" href="#" onclick="resetToAll(); return false;">
-        <div class="logo-badge">SV</div>
-        <div class="brand-text">
-          <h1>SV TECH</h1>
-          <p>AI Prompts • Google Flow • AI Tools • CapCut Hub</p>
-        </div>
-      </a>
-      <div class="nav-right">
-        <button type="button" class="btn btn-success" id="topApkBtn" onclick="directInstallApk()">
-          ↓ Install APK
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <h2>Create Viral Photos, Videos &amp; Edits Free</h2>
-    <p>Copy ready-to-use AI prompts, explore Google Flow, find AI tools, and grab CapCut templates, filters &amp; songs.</p>
-    <div class="search-box">
-      <input type="search" id="searchInput" class="search-input" placeholder="Search prompts, Google Flow, AI tools, CapCut..." oninput="renderItems()" />
-    </div>
-  </section>
-
-  <!-- Instant Active Categories -->
-  <div class="cats-wrap">
-    <div class="cats" id="categoryTabs">
-      <button type="button" class="cat-btn active" data-cat="All" onclick="activateCategory('All', this)">All</button>
-      <button type="button" class="cat-btn" data-cat="AI Photo Prompts" onclick="activateCategory('AI Photo Prompts', this)">AI Photo Prompts</button>
-      <button type="button" class="cat-btn" data-cat="AI Video Prompts" onclick="activateCategory('AI Video Prompts', this)">AI Video Prompts</button>
-      <button type="button" class="cat-btn" data-cat="Google Flow" onclick="activateCategory('Google Flow', this)">Google Flow</button>
-      <button type="button" class="cat-btn" data-cat="AI Tools" onclick="activateCategory('AI Tools', this)">AI Tools</button>
-      <button type="button" class="cat-btn" data-cat="CapCut Templates, Filters & Songs" onclick="activateCategory('CapCut Templates, Filters & Songs', this)">CapCut Templates, Filters &amp; Songs</button>
-    </div>
-
-    <div class="active-cat-banner" id="activeCatBanner">
-      <span>Active Category: <strong class="active-cat-name" id="activeCatLabel">All</strong></span>
-      <span id="activeCatCount">0 items</span>
-    </div>
+  <!-- Add Item Form -->
+  <div id="addForm" class="box-form">
+    <h3>Add New Item</h3>
+    <input type="text" id="itemTitle" placeholder="Title" />
+    <select id="itemCat">
+      <option value="AI Photo Prompts">AI Photo Prompts</option>
+      <option value="AI Video Prompts">AI Video Prompts</option>
+      <option value="Google Flow">Google Flow</option>
+      <option value="AI Tools">AI Tools</option>
+      <option value="CapCut">CapCut</option>
+    </select>
+    <textarea id="itemBody" rows="4" placeholder="Prompt or Link"></textarea>
+    <button type="button" class="btn btn-green" onclick="saveNewItem()">Save Item</button>
+    <button type="button" class="btn btn-red" onclick="hideForms()">Cancel</button>
   </div>
 
-  <!-- Items Grid -->
-  <main class="grid" id="itemsGrid"></main>
+  <!-- Search -->
+  <input type="search" id="searchBox" class="search" placeholder="Search prompts, Google Flow, AI tools, CapCut..." oninput="renderList()" />
 
-  <!-- Footer -->
+  <!-- Categories -->
+  <div class="cats">
+    <button type="button" class="cat active" onclick="setCat('All', this)">All</button>
+    <button type="button" class="cat" onclick="setCat('AI Photo Prompts', this)">AI Photo Prompts</button>
+    <button type="button" class="cat" onclick="setCat('AI Video Prompts', this)">AI Video Prompts</button>
+    <button type="button" class="cat" onclick="setCat('Google Flow', this)">Google Flow</button>
+    <button type="button" class="cat" onclick="setCat('AI Tools', this)">AI Tools</button>
+    <button type="button" class="cat" onclick="setCat('CapCut', this)">CapCut</button>
+  </div>
+
+  <div class="active-bar" id="activeBar">Active Category: All (0)</div>
+  <div id="itemsList"></div>
+
   <footer>
-    <div>© 2026 SV TECH — Free for Everyone</div>
-    <button type="button" class="footer-admin-btn" onclick="openLoginModal()">Admin</button>
+    <span>© 2026 SV TECH</span>
+    <button type="button" class="btn" id="footerAdminBtn" onclick="openAdminDirect()">Admin</button>
   </footer>
 
-  <!-- Admin Login Modal -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal">
-      <h3>Admin Access</h3>
-      <div class="field">
-        <label for="adminPassInput">Password</label>
-        <input type="password" id="adminPassInput" placeholder="Enter admin password" />
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('loginModal')">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="verifyAdmin()">Unlock</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add / Edit Item Modal -->
-  <div class="modal-backdrop" id="itemModal">
-    <div class="modal">
-      <h3 id="itemModalTitle">Add New Item</h3>
-      <input type="hidden" id="editItemId" />
-      <div class="field">
-        <label for="itemTitle">Title</label>
-        <input type="text" id="itemTitle" placeholder="e.g. Cinematic Neon Portrait Prompt" />
-      </div>
-      <div class="field">
-        <label for="itemCategory">Category</label>
-        <select id="itemCategory">
-          <option value="AI Photo Prompts">AI Photo Prompts</option>
-          <option value="AI Video Prompts">AI Video Prompts</option>
-          <option value="Google Flow">Google Flow</option>
-          <option value="AI Tools">AI Tools</option>
-          <option value="CapCut Templates, Filters & Songs">CapCut Templates, Filters &amp; Songs</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="itemDesc">Short Description</label>
-        <input type="text" id="itemDesc" placeholder="Short note or usage tip..." />
-      </div>
-      <div class="field">
-        <label for="itemContent">Prompt / Link / Template Details</label>
-        <textarea id="itemContent" placeholder="Paste prompt text, Google Flow workflow, tool URL, or CapCut link..."></textarea>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('itemModal')">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="saveItem()">Save Item</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- APK Link Modal -->
-  <div class="modal-backdrop" id="apkModal">
-    <div class="modal">
-      <h3>Update SV TECH APK Link</h3>
-      <div class="field">
-        <label for="apkUrlInput">Direct APK Download URL</label>
-        <input type="url" id="apkUrlInput" placeholder="https://example.com/sv-tech.apk" />
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('apkModal')">Cancel</button>
-        <button type="button" class="btn btn-success" onclick="saveApkLink()">Save APK Link</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
   <script>
-    const GITHUB_OWNER = "saudvirk9494-ship-it";
-    const GITHUB_REPO = "SV-Tech-";
-    const DATA_FILE_PATH = "data.json";
-    const ADMIN_PASS = "Saud194";
-    const GITHUB_TOKEN = "YOUR_GITHUB_TOKEN";
+    var PASS = "Saud194";
+    var LOGO_URL = "";
+    var selectedCategory = "All";
+    var adminActive = false;
+    var store = { items: [] };
 
-    let state = {
-      apkUrl: "",
-      items: []
-    };
-
-    let fileSha = null;
-    let isAdmin = false;
-    let activeCategory = "All";
-
-    function showToast(msg, isError = false) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.background = isError ? "#ef4444" : "#10b981";
-      el.style.color = isError ? "#ffffff" : "#04130d";
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+    if (LOGO_URL) {
+      document.getElementById("logoBox").innerHTML = '<img src="' + LOGO_URL + '" alt="SV TECH Logo" />';
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("active");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("active");
-    }
-
-    async function loadDataFromGitHub() {
-      try {
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Failed to fetch data.json");
-        const json = await res.json();
-        fileSha = json.sha;
-        const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
-        const parsed = JSON.parse(decoded);
-        state = {
-          apkUrl: parsed.apkUrl || "",
-          items: Array.isArray(parsed.items) ? parsed.items : []
-        };
-      } catch (err) {
-        console.warn(err);
-      }
-      renderItems();
-    }
-
-    async function saveDataToGitHub(successMessage = "Saved!") {
-      if (!GITHUB_TOKEN || GITHUB_TOKEN === "YOUR_GITHUB_TOKEN") {
-        renderItems();
-        showToast("Updated locally. Add GITHUB_TOKEN in index.html to save online.", true);
-        return;
-      }
-
-      try {
-        const metaRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}?t=${Date.now()}`, {
-          headers: { Authorization: `Bearer ${GITHUB_TOKEN}` }
-        });
-        if (metaRes.ok) {
-          const metaJson = await metaRes.json();
-          fileSha = metaJson.sha;
+    try {
+      var raw = localStorage.getItem("sv_tech_data_v1");
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          store.items = Array.isArray(parsed.items) ? parsed.items : [];
         }
-
-        const contentStr = JSON.stringify(state, null, 2);
-        const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
-
-        const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}`, {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${GITHUB_TOKEN}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: "Update SV TECH data.json via Admin Panel",
-            content: base64Content,
-            sha: fileSha || undefined
-          })
-        });
-
-        if (!putRes.ok) throw new Error("GitHub API error");
-        const putJson = await putRes.json();
-        fileSha = putJson.content.sha;
-        renderItems();
-        showToast(successMessage);
-      } catch (err) {
-        console.error(err);
-        showToast("Save failed. Check token permissions.", true);
       }
+    } catch (err) {}
+
+    function persist() {
+      try {
+        localStorage.setItem("sv_tech_data_v1", JSON.stringify(store));
+      } catch (err) {}
     }
 
-    function openLoginModal() {
-      if (isAdmin) {
-        document.getElementById("adminBar").classList.add("active");
+    function openAdminDirect() {
+      if (adminActive) {
+        document.getElementById("adminPanel").style.display = "block";
         return;
       }
-      document.getElementById("adminPassInput").value = "";
-      openModal("loginModal");
-    }
-
-    function verifyAdmin() {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === ADMIN_PASS) {
-        isAdmin = true;
-        closeModal("loginModal");
-        document.getElementById("adminBar").classList.add("active");
-        renderItems();
-        showToast("Admin unlocked");
+      var entered = window.prompt("Enter Admin Password:");
+      if (entered === null) return;
+      if (entered === PASS) {
+        adminActive = true;
+        document.getElementById("adminPanel").style.display = "block";
+        renderList();
       } else {
-        showToast("Wrong password", true);
+        window.alert("Wrong password");
       }
     }
 
-    function logoutAdmin() {
-      isAdmin = false;
-      document.getElementById("adminBar").classList.remove("active");
-      renderItems();
- 
+    function closeAdmin() {
+      adminActive = false;
+      document.getElementById("adminPanel").style.display = "none";
+      hideForms();
+      renderList();
+    }
+
+    function hideForms() {
+      document.getElementById("addForm").style.display = "none";
+    }
+
+    function toggleForm(id) {
+      hideForms();
+      document.getElementById(id).style.display = "block";
+      if (id === "addForm" && selectedCategory !== "All") {
+        document.getElementById("itemCat").value = selectedCategory;
+      }
+    }
+
+    function saveNewItem() {
+      var title = document.getElementById("itemTitle").value.trim();
+      var cat = document.getElementById("itemCat").value;
+      var body = document.getElementById("itemBody").value.trim();
+      if (!title || !body) {
+        window.alert("Please enter both Title and Prompt/Link");
+        return;
+      }
+      store.items.unshift({
+        id: String(Date.now()),
+        title: title,
+        cat: cat,
+        body: body
+      });
+      persist();
+      document.getElementById("itemTitle").value = "";
+      document.getElementById("itemBody").value = "";
+      hideForms();
+      renderList();
+      window.alert("Item Added");
+    }
+
+    function runApk() {
+      window.alert("APK will be added later");
+    }
+
+    function removeItem(id) {
+      var updated = [];
+      for (var i = 0; i < store.items.length; i++) {
+        if (store.items[i].id !== id) updated.push(store.items[i]);
+      }
+      store.items = updated;
+      persist();
+      renderList();
+    }
+
+    function setCat(cat, btn) {
+      selectedCategory = cat;
+      var allButtons = document.querySelectorAll(".cat");
+      for (var i = 0; i < allButtons.length; i++) {
+        allButtons[i].classList.remove("active");
+      }
+      if (btn) btn.classList.add("active");
+      renderList();
+    }
+
+    function copyContent(idx) {
+      var item = store.items[idx];
+      if (!item) return;
+      var text = item.body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          window.alert("Copied");
+        }, function () {
+          window.prompt("Copy text:", text);
+        });
+      } else {
+        window.prompt("Copy text:", text);
+      }
+    }
+
+    function cleanText(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+      var q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      var shown = [];
+
+      for (var i = 0; i < store.items.length; i++) {
+        var it = store.items[i];
+        var catOk = (selectedCategory === "All" || it.cat === selectedCategory);
+        var qOk = (!q || it.title.toLowerCase().indexOf(q) !== -1 || it.body.toLowerCase().indexOf(q) !== -1);
+        if (catOk && qOk) {
+          shown.push({ item: it, index: i });
+        }
+      }
+
+      document.getElementById("activeBar").textContent = "Active Category: " + selectedCategory + " (" + shown.length + ")";
+
+      if (shown.length === 0) {
+        document.getElementById("itemsList").innerHTML = "<div class='card'>No items found.</div>";
+        return;
+      }
+
+      var output = "";
+      for (var j = 0; j < shown.length; j++) {
+        var entry = shown[j];
+        var item = entry.item;
+        output += "<div class='card'>";
+        output += "<span class='badge'>" + cleanText(item.cat) + "</span>";
+        output += "<h3>" + cleanText(item.title) + "</h3>";
+        output += "<div class='code-area'>" + cleanText(item.body) + "</div>";
+        output += "<button type='button' class='btn' onclick='copyContent(" + entry.index + ")'>Copy</button>";
+        if (adminActive) {
+          output += " <button type='button' class='btn btn-red' onclick='removeItem(\"" + cleanText(item.id) + "\")'>Delete</button>";
+        }
+        output += "</div>";
+      }
+
+      document.getElementById("itemsList").innerHTML = output;
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
