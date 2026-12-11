@@ -271,23 +271,29 @@
       display: block;
     }
 
-    .preset-row {
-      display: flex;
+    /* Vertical scrolling preset list */
+    .preset-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+      max-height: 165px;
+      overflow-y: auto;
+      padding: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     .preset-chip {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 8px 10px;
+      border-radius: 9px;
       cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
     }
 
     .preset-chip.active {
@@ -585,13 +591,7 @@
         <canvas id="lrCanvas" width="600" height="750"></canvas>
       </div>
 
-      <div class="preset-row" id="lrPresetRow">
-        <button type="button" class="preset-chip active" data-filter="none">Original</button>
-        <button type="button" class="preset-chip" data-filter="contrast(1.22) saturate(1.35) brightness(1.04)">Vibrant Pop</button>
-        <button type="button" class="preset-chip" data-filter="contrast(1.18) brightness(0.92) saturate(0.8)">Moody Film</button>
-        <button type="button" class="preset-chip" data-filter="sepia(0.28) contrast(1.12) saturate(1.2)">Warm Tone</button>
-        <button type="button" class="preset-chip" data-filter="grayscale(1) contrast(1.3)">B&W Studio</button>
-      </div>
+      <div class="preset-list" id="lrPresetRow"></div>
 
       <div class="slider-grid">
         <div class="slider-item">
@@ -699,6 +699,15 @@
       const STORAGE_KEY = "sv_tech_articles_v1";
       const MEDIAFIRE_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
       const FALLBACK_IMG = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80";
+
+      // Add or edit Lightroom presets here anytime
+      const LR_PRESETS = [
+        { name: "Original", filter: "none" },
+        { name: "Vibrant Pop", filter: "contrast(1.22) saturate(1.35) brightness(1.04)" },
+        { name: "Moody Film", filter: "contrast(1.18) brightness(0.92) saturate(0.8)" },
+        { name: "Warm Tone", filter: "sepia(0.28) contrast(1.12) saturate(1.2)" },
+        { name: "B&W Studio", filter: "grayscale(1) contrast(1.3)" }
+      ];
 
       let currentTab = "AI Video Prompts";
       let isAdminUnlocked = false;
@@ -868,6 +877,7 @@
       const lrCtx = lrCanvas.getContext("2d");
       const lrFileInput = document.getElementById("lrFileInput");
       const lrFileLabel = document.getElementById("lrFileLabel");
+      const lrPresetRow = document.getElementById("lrPresetRow");
       const expSlider = document.getElementById("expSlider");
       const conSlider = document.getElementById("conSlider");
       const satSlider = document.getElementById("satSlider");
@@ -875,7 +885,17 @@
       let lrImage = new Image();
       lrImage.crossOrigin = "anonymous";
       let lrLoaded = false;
-      let lrPreset = "none";
+      let lrPreset = LR_PRESETS[0].filter;
+
+      function renderPresets() {
+        lrPresetRow.innerHTML = LR_PRESETS.map(function (p, idx) {
+          return (
+            '<button type="button" class="preset-chip' + (idx === 0 ? " active" : "") + '" data-filter="' + escapeHtml(p.filter) + '">' +
+              escapeHtml(p.name) +
+            '</button>'
+          );
+        }).join("");
+      }
 
       function renderLightroom() {
         lrCtx.clearRect(0, 0, lrCanvas.width, lrCanvas.height);
@@ -935,10 +955,10 @@
         el.addEventListener("input", syncLrLabels);
       });
 
-      document.getElementById("lrPresetRow").addEventListener("click", function (e) {
+      lrPresetRow.addEventListener("click", function (e) {
         const chip = e.target.closest(".preset-chip");
         if (!chip) return;
-        document.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
+        lrPresetRow.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
         chip.classList.add("active");
         lrPreset = chip.getAttribute("data-filter");
         renderLightroom();
@@ -949,8 +969,8 @@
         conSlider.value = 100;
         satSlider.value = 100;
         warmSlider.value = 0;
-        lrPreset = "none";
-        document.querySelectorAll(".preset-chip").forEach(function (c, i) {
+        lrPreset = LR_PRESETS[0].filter;
+        lrPresetRow.querySelectorAll(".preset-chip").forEach(function (c, i) {
           c.classList.toggle("active", i === 0);
         });
         syncLrLabels();
@@ -1093,6 +1113,7 @@
         if (currentTab === category) renderCards();
       });
 
+      renderPresets();
       syncView();
     })();
   </script>
