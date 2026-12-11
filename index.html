@@ -2,1242 +2,157 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SV TECH</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg: #0a0a0f;
-      --surface: #14141f;
-      --surface-2: #1c1c2b;
-      --border: #262638;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #7c3aed;
-      --success: #10b981;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      min-height: 100vh;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: #0a0a0f;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .brand-title span {
-      color: #a78bfa;
-    }
-
-    .admin-word {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .admin-word.unlocked {
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .download-btn {
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), #5b21b6);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .section-heading h2 {
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #e5e7eb;
-    }
-
-    .item-count {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px 11px 38px;
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .card-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: var(--surface-2);
-    }
-
-    .card-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(124, 58, 237, 0.92);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .card-del {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.3;
-    }
-
-    .card-hint {
-      font-size: 11px;
-      color: #a78bfa;
-      font-weight: 600;
-    }
-        .lr-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .lr-upload {
-      background: var(--surface-2);
-      border: 1px dashed #3f3f60;
-      border-radius: 12px;
-      padding: 11px 12px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: block;
-    }
-
-    .lr-stage {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      max-height: 360px;
-      background: #0d0d15;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #lrCanvas {
-      max-width: 100%;
-      max-height: 100%;
-      display: block;
-    }
-
-    .preset-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      max-height: 170px;
-      overflow-y: auto;
-      padding: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .preset-chip {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 9px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .preset-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .preset-del {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .slider-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .slider-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 10px;
-    }
-
-    .slider-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .slider-item input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-    }
-
-    .lr-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .sec-btn {
-      background: var(--surface-2);
-      border: 1px solid #35354f;
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .pri-btn,
-    .primary-btn {
-      background: var(--accent);
-      border: none;
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .article-view {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .article-view.open {
-      display: flex;
-    }
-
-    .article-cover {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: var(--surface-2);
-    }
-
-    .article-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .article-body {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #e5e7eb;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .article-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .article-actions .sec-btn,
-    .article-actions .pri-btn {
-      flex: 1;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .pri-btn.copied {
-      background: var(--success);
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 60;
-      background: #0e0e16;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 7px 4px 9px;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .nav-item .nav-ico {
-      font-size: 15px;
-      pointer-events: none;
-    }
-
-    .nav-item .nav-lbl {
-      font-size: 9.5px;
-      font-weight: 700;
-      line-height: 1.15;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .nav-item.active {
-      color: #a78bfa;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .field textarea {
-      min-height: 85px;
-    }
-
-    .preset-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .error-msg {
-      color: #f87171;
-      font-size: 12px;
-      margin-bottom: 8px;
-      display: none;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 12px;
-      color: var(--muted);
-      font-size: 13px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0c0f17; color: #f3f4f6; padding-bottom: 80px; }
+    header { position: sticky; top: 0; z-index: 20; background: #141926; border-bottom: 1px solid #242c3d; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; color: #38bdf8; }
+    .admin-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: #151b29; border: 1px solid #232c40; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .card img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #172554; color: #93c5fd; margin-bottom: 8px; }
+    .title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .content { font-size: 14px; color: #cbd5e1; line-height: 1.5; white-space: pre-line; margin-bottom: 12px; background: #0e131e; padding: 10px; border-radius: 8px; border: 1px solid #1e273b; }
   </style>
 </head>
+<style>
+  .btn { background: #0284c7; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; margin-right: 6px; }
+  .btn-copy { background: #10b981; }
+  .btn-danger { background: #dc2626; }
+  .tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #111622; border-top: 1px solid #222a3a; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tab-btn { background: none; border: none; color: #94a3b8; padding: 12px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { color: #38bdf8; border-top: 2px solid #38bdf8; background: #151c2c; }
+  input, select, textarea { width: 100%; background: #0d111a; color: #f8fafc; border: 1px solid #2c364b; border-radius: 9px; padding: 10px; margin-bottom: 10px; font-size: 14px; }
+  .hidden { display: none !important; }
+</style>
 <body>
-
   <header>
-    <div class="brand-left">
-      <img src="SV_Tech_icon_256kb.png" alt="SV TECH" class="brand-logo" onerror="this.style.display='none'" />
-      <div class="brand-title">SV <span>TECH</span></div>
-      <button type="button" id="adminTrigger" class="admin-word">Admin</button>
-    </div>
-
-    <a id="downloadLink" href="https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file" class="download-btn">
-      Download
-    </a>
+    <div class="brand">SV TECH</div>
+    <button class="admin-btn" id="adminToggleBtn">Admin</button>
   </header>
 
-  <main class="container">
-    <div class="section-heading">
-      <h2 id="activeTabTitle">AI Video Prompts</h2>
-      <span id="itemCount" class="item-count">0 items</span>
+  <div class="container">
+    <div id="adminPanel" class="card hidden">
+      <h3 style="margin-bottom: 10px;">Add New Content</h3>
+      <select id="itemCategory">
+        <option value="AI Prompts">AI Prompts</option>
+        <option value="AI Video Generation Prompts">AI Video Generation Prompts</option>
+        <option value="AI Tools">AI Tools</option>
+      </select>
+      <input type="text" id="itemTitle" placeholder="Title (e.g. Cinematic Prompt / ChatGPT)" />
+      <input type="text" id="itemImage" placeholder="Image URL (optional)" />
+      <input type="text" id="itemLink" placeholder="Tool Link (optional - for AI Tools)" />
+      <textarea id="itemContent" rows="4" placeholder="Write Prompt or Tool Description here..."></textarea>
+      <button class="btn" id="publishItemBtn">Publish</button>
     </div>
 
-    <section id="articleView" class="article-view">
-      <img id="articleImg" class="article-cover" src="" alt="Article Cover" />
-      <div id="articleTitle" class="article-title"></div>
-      <div id="articleBody" class="article-body"></div>
-      <div class="article-actions">
-        <button type="button" id="backToListBtn" class="sec-btn">← Back</button>
-        <button type="button" id="articleActionBtn" class="pri-btn">📋 Copy</button>
-      </div>
-    </section>
-
-    <section id="cardsSection">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search across all sections..." />
-      </div>
-      <div id="cardsGrid" class="grid"></div>
-    </section>
-
-    <section id="lightroomSection" class="lr-box" style="display: none;">
-      <label for="lrFileInput" class="lr-upload" id="lrFileLabel">📷 Choose Photo from Gallery</label>
-      <input type="file" id="lrFileInput" accept="image/*" style="display: none;" />
-
-      <div class="lr-stage">
-        <canvas id="lrCanvas" width="600" height="750"></canvas>
-      </div>
-
-      <div class="preset-list" id="lrPresetRow"></div>
-
-      <div class="slider-grid">
-        <div class="slider-item">
-          <div class="slider-top"><span>Exposure</span><span id="expVal">100%</span></div>
-          <input type="range" id="expSlider" min="50" max="150" value="100" />
-        </div>
-        <div class="slider-item">
-          <div class="slider-top"><span>Contrast</span><span id="conVal">100%</span></div>
-          <input type="range" id="conSlider" min="50" max="160" value="100" />
-        </div>
-        <div class="slider-item">
-          <div class="slider-top"><span>Saturation</span><span id="satVal">100%</span></div>
-          <input type="range" id="satSlider" min="0" max="200" value="100" />
-        </div>
-        <div class="slider-item">
-          <div class="slider-top"><span>Warmth</span><span id="warmVal">0°</span></div>
-          <input type="range" id="warmSlider" min="-30" max="30" value="0" />
-        </div>
-      </div>
-
-      <div class="lr-actions">
-        <button type="button" id="lrResetBtn" class="sec-btn">Reset</button>
-        <button type="button" id="lrSaveBtn" class="pri-btn">⬇ Save Photo</button>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" id="bottomNav">
-    <button type="button" class="nav-item active" data-tab="AI Video Prompts">
-      <span class="nav-ico">🎬</span>
-      <span class="nav-lbl">AI Video Prompts</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="AI Photo">
-      <span class="nav-ico">🖼️</span>
-      <span class="nav-lbl">AI Photo</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="AI Tools">
-      <span class="nav-ico">🤖</span>
-      <span class="nav-lbl">AI Tools</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="Lightroom">
-      <span class="nav-ico">🎨</span>
-      <span class="nav-lbl">Lightroom</span>
-    </button>
-  </nav>
-
-  <div id="adminModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="adminModalTitle">Admin Lock</h3>
-        <button type="button" id="closeModalBtn" class="close-btn">✕</button>
-      </div>
-
-      <div id="adminLockBox">
-        <div class="field">
-          <label>Enter Admin Password</label>
-          <input type="password" id="adminPassInput" placeholder="Password..." />
-        </div>
-        <div id="passError" class="error-msg">Wrong password!</div>
-        <button type="button" id="unlockBtn" class="primary-btn">Unlock Admin</button>
-      </div>
-
-      <div id="adminPanelBox" style="display: none;">
-        <div class="field">
-          <label>Select Section</label>
-          <select id="newCategory">
-            <option value="AI Video Prompts">AI Video Prompts</option>
-            <option value="AI Photo">AI Photo</option>
-            <option value="AI Tools">AI Tools</option>
-            <option value="Lightroom Preset">Lightroom Preset (Add New Preset)</option>
-          </select>
-        </div>
-
-        <div id="articleFieldsBox">
-          <div class="field">
-            <label>Title</label>
-            <input type="text" id="newTitle" placeholder="Title..." />
-          </div>
-
-          <div class="field">
-            <label>Photo from Gallery</label>
-            <input type="file" id="newImageFile" accept="image/*" />
-          </div>
-
-          <div class="field">
-            <label>Or Image URL (Optional)</label>
-            <input type="url" id="newImageUrl" placeholder="https://..." />
-          </div>
-
-          <div class="field" id="toolLinkField" style="display: none;">
-            <label>AI Tool Link (https://...)</label>
-            <input type="url" id="newToolLink" placeholder="https://example.com" />
-          </div>
-
-          <div class="field">
-            <label id="contentLabel">Full Article / Prompt Details</label>
-            <textarea id="newContent" placeholder="Write complete prompt article or tool details..."></textarea>
-          </div>
-        </div>
-
-        <div id="presetFieldsBox" style="display: none;">
-          <div class="field">
-            <label>Preset Name</label>
-            <input type="text" id="newPresetName" placeholder="e.g. Golden Moody" />
-          </div>
-
-          <div class="preset-mini-grid">
-            <div class="field">
-              <label>Exposure (50-150)</label>
-              <input type="number" id="pExp" value="105" min="50" max="150" />
-            </div>
-            <div class="field">
-              <label>Contrast (50-160)</label>
-              <input type="number" id="pCon" value="120" min="50" max="160" />
-            </div>
-            <div class="field">
-              <label>Saturation (0-200)</label>
-              <input type="number" id="pSat" value="130" min="0" max="200" />
-            </div>
-            <div class="field">
-              <label>Warmth (-30 to 30)</label>
-              <input type="number" id="pWarm" value="8" min="-30" max="30" />
-            </div>
-          </div>
-        </div>
-
-        <button type="button" id="addItemBtn" class="primary-btn">+ Publish</button>
-      </div>
-    </div>
+    <div id="feedSection"></div>
   </div>
-    <script>
-    (function () {
-      const ADMIN_PASS = "saudvirk";
-      const STORAGE_KEY = "sv_tech_articles_v1";
-      const PRESETS_KEY = "sv_tech_lr_presets_v1";
-      const MEDIAFIRE_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
-      const FALLBACK_IMG = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80";
 
-      const DEFAULT_PRESETS = [
-        { id: "p1", name: "Original", filter: "none", custom: false },
-        { id: "p2", name: "Vibrant Pop", filter: "contrast(1.22) saturate(1.35) brightness(1.04)", custom: false },
-        { id: "p3", name: "Moody Film", filter: "contrast(1.18) brightness(0.92) saturate(0.8)", custom: false },
-        { id: "p4", name: "Warm Tone", filter: "sepia(0.28) contrast(1.12) saturate(1.2)", custom: false },
-        { id: "p5", name: "B&W Studio", filter: "grayscale(1) contrast(1.3)", custom: false }
-      ];
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="AI Prompts">AI Prompts</button>
+    <button class="tab-btn" data-tab="AI Video Generation Prompts">Video Prompts</button>
+    <button class="tab-btn" data-tab="AI Tools">AI Tools</button>
+  </nav>
+  <script>
+  const SUPABASE_URL = "https://rmdlnypekuofnugcvbmt.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_StjfJkdWIl80coIHWKru0Q_6XjWY05i";
+  const ADMIN_PASS = "saudvirk";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-      let currentTab = "AI Video Prompts";
-      let isAdminUnlocked = false;
-      let activeArticle = null;
-      let uploadedAdminDataUrl = "";
+  let currentTab = "AI Prompts";
+  let isAdmin = false;
+  let allItems = [];
 
-      function getItems() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          return saved ? JSON.parse(saved) : [];
-        } catch (e) {
-          return [];
-        }
-      }
+  async function loadAllData() {
+    const { data, error } = await db.from("sv_items").select("*").order("id", { ascending: false });
+    if (error) {
+      document.getElementById("feedSection").innerHTML = `<div class="card"><p style="color:#f87171;">Error: ${error.message}</p></div>`;
+      return;
+    }
+    allItems = data || [];
+    render();
+  }
 
-      function saveItems(items) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (e) {}
-      }
+  function render() {
+    const feedEl = document.getElementById("feedSection");
+    document.getElementById("adminPanel").classList.toggle("hidden", !isAdmin);
 
-      function getCustomPresets() {
-        try {
-          const saved = localStorage.getItem(PRESETS_KEY);
-          return saved ? JSON.parse(saved) : [];
-        } catch (e) {
-          return [];
-        }
-      }
+    const filtered = allItems.filter(x => x.category === currentTab);
+    if (!filtered.length) {
+      feedEl.innerHTML = `<div class="card"><p style="color:#94a3b8;">Abhi "${currentTab}" mein koi item nahi hai.</p></div>`;
+      return;
+    }
 
-      function saveCustomPresets(list) {
-        try {
-          localStorage.setItem(PRESETS_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
+    feedEl.innerHTML = filtered.map(item => `
+      <div class="card">
+        <span class="badge">${item.category}</span>
+        ${item.image ? `<img src="${item.image}" alt="${item.title}" />` : ""}
+        <div class="title">${item.title}</div>
+        <div class="content" id="txt-${item.id}">${item.content}</div>
+        <button class="btn btn-copy" onclick="copyText(${item.id}, this)">Copy</button>
+        ${item.tool_link ? `<a class="btn" href="${item.tool_link}" target="_blank">Open Tool</a>` : ""}
+        ${isAdmin ? `<button class="btn btn-danger" onclick="deleteItem(${item.id})">Delete</button>` : ""}
+      </div>
+    `).join("");
+  }
 
-      function getAllPresets() {
-        return DEFAULT_PRESETS.concat(getCustomPresets());
-      }
+  function copyText(id, btn) {
+    const text = document.getElementById("txt-" + id).innerText;
+    navigator.clipboard.writeText(text);
+    btn.innerText = "Copied!";
+    setTimeout(() => btn.innerText = "Copy", 1500);
+  }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
+  async function deleteItem(id) {
+    await db.from("sv_items").delete().eq("id", id);
+    loadAllData();
+  }
 
-      function copyText(text, btn) {
-        const done = function () {
-          btn.classList.add("copied");
-          btn.textContent = "✅ Copied";
-          setTimeout(function () {
-            btn.classList.remove("copied");
-            btn.textContent = "📋 Copy";
-          }, 1500);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(function () {
-            fallbackCopy(text, done);
-          });
-        } else {
-          fallbackCopy(text, done);
-        }
-      }
+  document.getElementById("adminToggleBtn").onclick = () => {
+    if (isAdmin) { isAdmin = false; render(); return; }
+    const pass = prompt("Enter Admin Password:");
+    if (pass === ADMIN_PASS) { isAdmin = true; render(); }
+    else if (pass !== null) alert("Wrong password");
+  };
 
-      function fallbackCopy(text, cb) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try {
-          document.execCommand("copy");
-        } catch (e) {}
-        document.body.removeChild(ta);
-        cb();
-      }
+  document.getElementById("publishItemBtn").onclick = async () => {
+    const title = document.getElementById("itemTitle").value.trim();
+    const content = document.getElementById("itemContent").value.trim();
+    if (!title || !content) return alert("Title aur Content likhna zaroori hai");
 
-      const articleView = document.getElementById("articleView");
-      const cardsSection = document.getElementById("cardsSection");
-      const lightroomSection = document.getElementById("lightroomSection");
-      const articleActionBtn = document.getElementById("articleActionBtn");
+    const payload = {
+      id: Date.now(),
+      category: document.getElementById("itemCategory").value,
+      title,
+      image: document.getElementById("itemImage").value.trim() || null,
+      tool_link: document.getElementById("itemLink").value.trim() || null,
+      content
+    };
+    const { error } = await db.from("sv_items").insert([payload]);
+    if (error) return alert(error.message);
 
-      function openArticle(item) {
-        activeArticle = item;
-        document.getElementById("activeTabTitle").textContent = item.category;
-        document.getElementById("itemCount").textContent = "Article";
-        document.getElementById("articleImg").src = item.image || FALLBACK_IMG;
-        document.getElementById("articleTitle").textContent = item.title;
-        document.getElementById("articleBody").textContent = item.content;
+    document.getElementById("itemTitle").value = "";
+    document.getElementById("itemImage").value = "";
+    document.getElementById("itemLink").value = "";
+    document.getElementById("itemContent").value = "";
+    loadAllData();
+  };
 
-        if (item.category === "AI Tools" && item.toolLink) {
-          articleActionBtn.textContent = "🔗 Open Tool";
-        } else {
-          articleActionBtn.textContent = "📋 Copy";
-        }
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.dataset.tab;
+      render();
+    };
+  });
 
-        cardsSection.style.display = "none";
-        lightroomSection.style.display = "none";
-        articleView.classList.add("open");
-      }
-
-      document.getElementById("backToListBtn").addEventListener("click", function () {
-        activeArticle = null;
-        articleView.classList.remove("open");
-        syncView();
-      });
-
-      articleActionBtn.addEventListener("click", function () {
-        if (!activeArticle) return;
-        if (activeArticle.category === "AI Tools" && activeArticle.toolLink) {
-          window.location.href = activeArticle.toolLink;
-        } else {
-          copyText(activeArticle.content, articleActionBtn);
-        }
-      });
-
-      function renderCards() {
-        const grid = document.getElementById("cardsGrid");
-        const query = document.getElementById("searchInput").value.trim().toLowerCase();
-        const allItems = getItems();
-
-        const items = allItems.filter(function (item) {
-          if (query) {
-            return (
-              item.title.toLowerCase().includes(query) ||
-              item.content.toLowerCase().includes(query) ||
-              item.category.toLowerCase().includes(query)
-            );
-          }
-          return item.category === currentTab;
-        });
-
-        document.getElementById("activeTabTitle").textContent = query ? "Search Results" : currentTab;
-        document.getElementById("itemCount").textContent = items.length + " items";
-
-        if (items.length === 0) {
-          const msg = query
-            ? 'No matching results found for "' + escapeHtml(query) + '" in any section.'
-            : "No articles in " + escapeHtml(currentTab) + " yet.";
-          grid.innerHTML = '<div class="empty-state">' + msg + "</div>";
-          return;
-        }
-
-        grid.innerHTML = items
-          .map(function (item) {
-            const hint = item.category === "AI Tools" ? "Tap to open article & link →" : "Tap to read article & copy →";
-            return (
-              '<article class="card" data-open-id="' + item.id + '">' +
-                '<div class="card-thumb-wrap">' +
-                  '<img class="card-thumb" src="' + escapeHtml(item.image || FALLBACK_IMG) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" />' +
-                  '<span class="card-badge">' + escapeHtml(item.category) + '</span>' +
-                  (isAdminUnlocked ? '<button type="button" class="card-del" data-del-id="' + item.id + '">✕</button>' : '') +
-                '</div>' +
-                '<div class="card-body">' +
-                  '<div class="card-title">' + escapeHtml(item.title) + '</div>' +
-                  '<div class="card-hint">' + hint + '</div>' +
-                '</div>' +
-              '</article>'
-            );
-          })
-          .join("");
-      }
-
-      document.getElementById("cardsGrid").addEventListener("click", function (e) {
-        const delBtn = e.target.closest(".card-del");
-        if (delBtn && isAdminUnlocked) {
-          e.stopPropagation();
-          const id = Number(delBtn.getAttribute("data-del-id"));
-          saveItems(getItems().filter(function (x) { return x.id !== id; }));
-          renderCards();
-          return;
-        }
-
-        const card = e.target.closest(".card");
-        if (!card) return;
-        const id = Number(card.getAttribute("data-open-id"));
-        const item = getItems().find(function (x) { return x.id === id; });
-        if (item) openArticle(item);
-      });
-
-      const lrCanvas = document.getElementById("lrCanvas");
-      const lrCtx = lrCanvas.getContext("2d");
-      const lrFileInput = document.getElementById("lrFileInput");
-      const lrFileLabel = document.getElementById("lrFileLabel");
-      const lrPresetRow = document.getElementById("lrPresetRow");
-      const expSlider = document.getElementById("expSlider");
-      const conSlider = document.getElementById("conSlider");
-      const satSlider = document.getElementById("satSlider");
-      const warmSlider = document.getElementById("warmSlider");
-      let lrImage = new Image();
-      lrImage.crossOrigin = "anonymous";
-      let lrLoaded = false;
-      let lrPreset = "none";
-
-      function renderPresets() {
-        const all = getAllPresets();
-        lrPresetRow.innerHTML = all.map(function (p) {
-          const activeClass = lrPreset === p.filter ? " active" : "";
-          const delHtml = (isAdminUnlocked && p.custom)
-            ? '<button type="button" class="preset-del" data-del-preset="' + escapeHtml(p.id) + '">✕</button>'
-            : "";
-          return (
-            '<div class="preset-chip' + activeClass + '" data-filter="' + escapeHtml(p.filter) + '">' +
-              escapeHtml(p.name) + delHtml +
-            '</div>'
-          );
-        }).join("");
-      }
-
-      function renderLightroom() {
-        lrCtx.clearRect(0, 0, lrCanvas.width, lrCanvas.height);
-        lrCtx.fillStyle = "#0d0d15";
-        lrCtx.fillRect(0, 0, lrCanvas.width, lrCanvas.height);
-
-        if (!lrLoaded) {
-          lrCtx.fillStyle = "#9ca3af";
-          lrCtx.font = "bold 18px sans-serif";
-          lrCtx.textAlign = "center";
-          lrCtx.fillText("Choose a photo to grade", lrCanvas.width / 2, lrCanvas.height / 2);
-          return;
-        }
-
-        const b = expSlider.value / 100;
-        const c = conSlider.value / 100;
-        const s = satSlider.value / 100;
-        const wDeg = Number(warmSlider.value);
-        const base = "brightness(" + b + ") contrast(" + c + ") saturate(" + s + ") hue-rotate(" + wDeg + "deg)";
-        lrCtx.save();
-        lrCtx.filter = lrPreset === "none" ? base : base + " " + lrPreset;
-
-        const scale = Math.min(lrCanvas.width / lrImage.width, lrCanvas.height / lrImage.height);
-        const dw = lrImage.width * scale;
-        const dh = lrImage.height * scale;
-        const dx = (lrCanvas.width - dw) / 2;
-        const dy = (lrCanvas.height - dh) / 2;
-        lrCtx.drawImage(lrImage, dx, dy, dw, dh);
-        lrCtx.restore();
-      }
-
-      function syncLrLabels() {
-        document.getElementById("expVal").textContent = expSlider.value + "%";
-        document.getElementById("conVal").textContent = conSlider.value + "%";
-        document.getElementById("satVal").textContent = satSlider.value + "%";
-        document.getElementById("warmVal").textContent = warmSlider.value + "°";
-        renderLightroom();
-      }
-
-      lrFileInput.addEventListener("change", function () {
-        const file = lrFileInput.files && lrFileInput.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          lrImage = new Image();
-          lrImage.onload = function () {
-            lrLoaded = true;
-            lrFileLabel.textContent = "📷 " + file.name;
-            renderLightroom();
-          };
-          lrImage.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      [expSlider, conSlider, satSlider, warmSlider].forEach(function (el) {
-        el.addEventListener("input", syncLrLabels);
-      });
-
-      lrPresetRow.addEventListener("click", function (e) {
-        const delPresetBtn = e.target.closest(".preset-del");
-        if (delPresetBtn && isAdminUnlocked) {
-          e.stopPropagation();
-          const pid = delPresetBtn.getAttribute("data-del-preset");
-          saveCustomPresets(getCustomPresets().filter(function (x) { return x.id !== pid; }));
-          lrPreset = "none";
-          renderPresets();
-          renderLightroom();
-          return;
-        }
-
-        const chip = e.target.closest(".preset-chip");
-        if (!chip) return;
-        lrPreset = chip.getAttribute("data-filter");
-        renderPresets();
-        renderLightroom();
-      });
-
-      document.getElementById("lrResetBtn").addEventListener("click", function () {
-        expSlider.value = 100;
-        conSlider.value = 100;
-        satSlider.value = 100;
-        warmSlider.value = 0;
-        lrPreset = "none";
-        renderPresets();
-        syncLrLabels();
-      });
-
-      document.getElementById("lrSaveBtn").addEventListener("click", function () {
-        if (!lrLoaded) return;
-        const link = document.createElement("a");
-        link.download = "sv-tech-lightroom.png";
-        link.href = lrCanvas.toDataURL("image/png");
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      });
-
-      function syncView() {
-        articleView.classList.remove("open");
-        document.getElementById("activeTabTitle").textContent = currentTab;
-        if (currentTab === "Lightroom") {
-          cardsSection.style.display = "none";
-          lightroomSection.style.display = "flex";
-          document.getElementById("itemCount").textContent = "Color Studio";
-          renderPresets();
-          syncLrLabels();
-        } else {
-          lightroomSection.style.display = "none";
-          cardsSection.style.display = "block";
-          renderCards();
-        }
-      }
-
-      document.getElementById("bottomNav").addEventListener("click", function (e) {
-        const btn = e.target.closest(".nav-item");
-        if (!btn) return;
-        document.querySelectorAll(".nav-item").forEach(function (el) { el.classList.remove("active"); });
-        btn.classList.add("active");
-        currentTab = btn.getAttribute("data-tab");
-        document.getElementById("searchInput").value = "";
-        syncView();
-      });
-
-      document.getElementById("searchInput").addEventListener("input", renderCards);
-
-      document.getElementById("downloadLink").addEventListener("click", function (e) {
-        e.preventDefault();
-        window.location.href = MEDIAFIRE_URL;
-      });
-
-      const newCategoryEl = document.getElementById("newCategory");
-      const articleFieldsBox = document.getElementById("articleFieldsBox");
-      const presetFieldsBox = document.getElementById("presetFieldsBox");
-      const toolLinkField = document.getElementById("toolLinkField");
-      const contentLabel = document.getElementById("contentLabel");
-
-      function syncCategoryFields() {
-        const val = newCategoryEl.value;
-        const isPreset = val === "Lightroom Preset";
-        articleFieldsBox.style.display = isPreset ? "none" : "block";
-        presetFieldsBox.style.display = isPreset ? "block" : "none";
-        if (!isPreset) {
-          const isTool = val === "AI Tools";
-          toolLinkField.style.display = isTool ? "block" : "none";
-          contentLabel.textContent = isTool ? "Tool Article / Details" : "Full Article / Prompt Details";
-        }
-      }
-
-      newCategoryEl.addEventListener("change", syncCategoryFields);
-
-      document.getElementById("newImageFile").addEventListener("change", function () {
-        const file = this.files && this.files[0];
-        if (!file) {
-          uploadedAdminDataUrl = "";
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          uploadedAdminDataUrl = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      function openAdminModal() {
-        document.getElementById("adminModal").classList.add("open");
-        if (isAdminUnlocked) {
-          document.getElementById("adminModalTitle").textContent = "Admin Panel (SV TECH)";
-          document.getElementById("adminLockBox").style.display = "none";
-          document.getElementById("adminPanelBox").style.display = "block";
-          newCategoryEl.value = currentTab === "Lightroom" ? "Lightroom Preset" : currentTab;
-          syncCategoryFields();
-        } else {
-          document.getElementById("adminModalTitle").textContent = "Admin Lock";
-          document.getElementById("adminLockBox").style.display = "block";
-          document.getElementById("adminPanelBox").style.display = "none";
-          document.getElementById("passError").style.display = "none";
-          document.getElementById("adminPassInput").value = "";
-        }
-      }
-
-      document.getElementById("adminTrigger").addEventListener("click", openAdminModal);
-      document.getElementById("closeModalBtn").addEventListener("click", function () {
-        document.getElementById("adminModal").classList.remove("open");
-      });
-
-      document.getElementById("unlockBtn").addEventListener("click", function () {
-        if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
-          isAdminUnlocked = true;
-          document.getElementById("adminTrigger").classList.add("unlocked");
-          openAdminModal();
-          renderPresets();
-          if (currentTab !== "Lightroom") renderCards();
-        } else {
-          document.getElementById("passError").style.display = "block";
-        }
-      });
-
-      document.getElementById("addItemBtn").addEventListener("click", function () {
-        const category = newCategoryEl.value;
-
-        if (category === "Lightroom Preset") {
-          const pName = document.getElementById("newPresetName").value.trim();
-          const b = (Number(document.getElementById("pExp").value) || 100) / 100;
-          const c = (Number(document.getElementById("pCon").value) || 100) / 100;
-          const s = (Number(document.getElementById("pSat").value) || 100) / 100;
-          const w = Number(document.getElementById("pWarm").value) || 0;
-
-          if (!pName) {
-            alert("Please enter Preset Name.");
-            return;
-          }
-
-          const filterStr = "brightness(" + b + ") contrast(" + c + ") saturate(" + s + ") hue-rotate(" + w + "deg)";
-          const customs = getCustomPresets();
-          customs.push({
-            id: "cp_" + Date.now(),
-            name: pName,
-            filter: filterStr,
-            custom: true
-          });
-          saveCustomPresets(customs);
-
-          document.getElementById("newPresetName").value = "";
-          document.getElementById("adminModal").classList.remove("open");
-          renderPresets();
-          return;
-        }
-
-        const title = document.getElementById("newTitle").value.trim();
-        const urlInput = document.getElementById("newImageUrl").value.trim();
-        const toolLink = document.getElementById("newToolLink").value.trim();
-        const content = document.getElementById("newContent").value.trim();
-        const finalImg = uploadedAdminDataUrl || urlInput || FALLBACK_IMG;
-
-        if (!title || !content) {
-          alert("Please enter Title and Article/Prompt text.");
-          return;
-        }
-
-        const items = getItems();
-        items.unshift({
-          id: Date.now(),
-          category: category,
-          title: title,
-          image: finalImg,
-          toolLink: toolLink,
-          content: content
-        });
-        saveItems(items);
-
-        uploadedAdminDataUrl = "";
-        document.getElementById("newTitle").value = "";
-        document.getElementById("newImageFile").value = "";
-        document.getElementById("newImageUrl").value = "";
-        document.getElementById("newToolLink").value = "";
-        document.getElementById("newContent").value = "";
-        document.getElementById("adminModal").classList.remove("open");
-
-        if (currentTab === category) renderCards();
-      });
-
-      renderPresets();
-      syncView();
-    })();
-  </script>
+  loadAllData();
+</script>
 </body>
 </html>
