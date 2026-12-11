@@ -127,7 +127,110 @@
       color: var(--muted);
     }
 
-    .editor-box {
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px 11px 38px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(124, 58, 237, 0.92);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .card-del {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .card-hint {
+      font-size: 11px;
+      color: #a78bfa;
+      font-weight: 600;
+    }
+        .lr-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -137,54 +240,35 @@
       gap: 12px;
     }
 
-    .upload-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .lr-upload {
       background: var(--surface-2);
-      border: 1px dashed #3e3e5e;
+      border: 1px dashed #3f3f60;
       border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .upload-label {
+      padding: 11px 12px;
+      text-align: center;
       font-size: 12.5px;
       font-weight: 700;
-      color: #e5e7eb;
       cursor: pointer;
-      flex: 1;
+      display: block;
     }
 
-    .stage {
-      position: relative;
+    .lr-stage {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 5;
+      max-height: 360px;
+      background: #0d0d15;
+      border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      background: #09090d;
-      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    #videoCanvas {
-      width: 100%;
-      height: 100%;
+    #lrCanvas {
+      max-width: 100%;
+      max-height: 100%;
       display: block;
-      object-fit: contain;
-      background: #09090d;
-    }
-
-    .stage-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(124, 58, 237, 0.92);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      pointer-events: none;
     }
 
     .preset-row {
@@ -238,30 +322,19 @@
       accent-color: var(--accent);
     }
 
-    .editor-input {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .editor-actions {
+    .lr-actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .sec-btn {
       background: var(--surface-2);
       border: 1px solid #35354f;
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 10px 8px;
+      padding: 10px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -270,157 +343,67 @@
       background: var(--accent);
       border: none;
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 10px 8px;
+      padding: 10px;
       border-radius: 10px;
       cursor: pointer;
     }
 
-    .pri-btn.recording {
-      background: #dc2626;
+    .article-view {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-view.open {
+      display: flex;
+    }
+
+    .article-cover {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .article-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .article-body {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .article-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .article-actions .sec-btn,
+    .article-actions .pri-btn {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
     }
 
     .pri-btn.copied {
       background: var(--success);
-    }
-
-    .status-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      min-height: 16px;
-    }
-
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px 11px 38px;
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: var(--surface-2);
-    }
-
-    .card-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(124, 58, 237, 0.92);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .card-del {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.3;
-    }
-
-    .prompt-preview {
-      font-size: 11.5px;
-      color: #d1d5db;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 8px;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .copy-btn {
-      margin-top: auto;
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid #35354f;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .copy-btn.copied {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: var(--success);
-      color: #6ee7b7;
     }
 
     .bottom-nav {
@@ -450,13 +433,15 @@
     }
 
     .nav-item .nav-ico {
-      font-size: 16px;
+      font-size: 15px;
       pointer-events: none;
     }
 
     .nav-item .nav-lbl {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
       pointer-events: none;
     }
 
@@ -532,7 +517,7 @@
     }
 
     .field textarea {
-      min-height: 85px;
+      min-height: 90px;
     }
 
     .error-msg {
@@ -570,75 +555,74 @@
 
   <main class="container">
     <div class="section-heading">
-      <h2 id="activeTabTitle">Editor</h2>
-      <span id="itemCount" class="item-count">Video Studio</span>
+      <h2 id="activeTabTitle">AI Video Prompts</h2>
+      <span id="itemCount" class="item-count">0 items</span>
     </div>
 
-    <section id="editorSection" class="editor-box">
-      <div class="upload-bar">
-        <label for="videoFileInput" class="upload-label" id="videoFileLabel">🎬 Select Video from Phone</label>
-        <input type="file" id="videoFileInput" accept="video/*" style="display: none;" />
+    <section id="articleView" class="article-view">
+      <img id="articleImg" class="article-cover" src="" alt="Article Cover" />
+      <div id="articleTitle" class="article-title"></div>
+      <div id="articleBody" class="article-body"></div>
+      <div class="article-actions">
+        <button type="button" id="backToListBtn" class="sec-btn">← Back</button>
+        <button type="button" id="articleActionBtn" class="pri-btn">📋 Copy</button>
+      </div>
+    </section>
+
+    <section id="cardsSection">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search across all sections..." />
+      </div>
+      <div id="cardsGrid" class="grid"></div>
+    </section>
+
+    <section id="lightroomSection" class="lr-box" style="display: none;">
+      <label for="lrFileInput" class="lr-upload" id="lrFileLabel">📷 Choose Photo from Gallery</label>
+      <input type="file" id="lrFileInput" accept="image/*" style="display: none;" />
+
+      <div class="lr-stage">
+        <canvas id="lrCanvas" width="600" height="750"></canvas>
       </div>
 
-      <div class="stage">
-        <canvas id="videoCanvas" width="640" height="360"></canvas>
-        <video id="sourceVideo" playsinline crossorigin="anonymous" style="display: none;"></video>
-        <span id="speedBadge" class="stage-badge">1.0x</span>
-      </div>
-
-      <input type="text" id="captionInput" class="editor-input" placeholder="Video Caption / Text..." value="SV TECH EDIT" />
-
-      <div class="preset-row" id="presetRow">
-        <button type="button" class="preset-chip active" data-filter="none">Normal</button>
-        <button type="button" class="preset-chip" data-filter="contrast(1.35) saturate(1.45)">Beat Punch</button>
-        <button type="button" class="preset-chip" data-filter="contrast(1.2) brightness(0.9) saturate(0.75)">Cinematic</button>
-        <button type="button" class="preset-chip" data-filter="hue-rotate(25deg) saturate(1.55)">Neon Glow</button>
-        <button type="button" class="preset-chip" data-filter="grayscale(1) contrast(1.35)">B&W Drama</button>
+      <div class="preset-row" id="lrPresetRow">
+        <button type="button" class="preset-chip active" data-filter="none">Original</button>
+        <button type="button" class="preset-chip" data-filter="contrast(1.22) saturate(1.35) brightness(1.04)">Vibrant Pop</button>
+        <button type="button" class="preset-chip" data-filter="contrast(1.18) brightness(0.92) saturate(0.8)">Moody Film</button>
+        <button type="button" class="preset-chip" data-filter="sepia(0.28) contrast(1.12) saturate(1.2)">Warm Tone</button>
+        <button type="button" class="preset-chip" data-filter="grayscale(1) contrast(1.3)">B&W Studio</button>
       </div>
 
       <div class="slider-grid">
         <div class="slider-item">
-          <div class="slider-top"><span>Brightness</span><span id="brightVal">100%</span></div>
-          <input type="range" id="brightSlider" min="50" max="150" value="100" />
+          <div class="slider-top"><span>Exposure</span><span id="expVal">100%</span></div>
+          <input type="range" id="expSlider" min="50" max="150" value="100" />
         </div>
         <div class="slider-item">
-          <div class="slider-top"><span>Contrast</span><span id="contrastVal">100%</span></div>
-          <input type="range" id="contrastSlider" min="50" max="160" value="100" />
+          <div class="slider-top"><span>Contrast</span><span id="conVal">100%</span></div>
+          <input type="range" id="conSlider" min="50" max="160" value="100" />
         </div>
         <div class="slider-item">
           <div class="slider-top"><span>Saturation</span><span id="satVal">100%</span></div>
           <input type="range" id="satSlider" min="0" max="200" value="100" />
         </div>
         <div class="slider-item">
-          <div class="slider-top"><span>Speed</span><span id="speedVal">1.0x</span></div>
-          <input type="range" id="speedSlider" min="0.5" max="2.0" step="0.1" value="1.0" />
+          <div class="slider-top"><span>Warmth</span><span id="warmVal">0°</span></div>
+          <input type="range" id="warmSlider" min="-30" max="30" value="0" />
         </div>
       </div>
 
-      <div class="editor-actions">
-        <button type="button" id="playPauseBtn" class="sec-btn">▶ Play</button>
-        <button type="button" id="copyPresetBtn" class="sec-btn">📋 Copy</button>
-        <button type="button" id="exportVideoBtn" class="pri-btn">⬇ Export</button>
+      <div class="lr-actions">
+        <button type="button" id="lrResetBtn" class="sec-btn">Reset</button>
+        <button type="button" id="lrSaveBtn" class="pri-btn">⬇ Save Photo</button>
       </div>
-      <div id="editorStatus" class="status-note">Select a video to play, edit, and export.</div>
-  </section>
-      <section id="cardsSection" style="display: none;">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search title..." />
-      </div>
-      <div id="cardsGrid" class="grid"></div>
     </section>
   </main>
 
   <nav class="bottom-nav" id="bottomNav">
-    <button type="button" class="nav-item active" data-tab="Editor">
-      <span class="nav-ico">✂️</span>
-      <span class="nav-lbl">Editor</span>
-    </button>
-    <button type="button" class="nav-item" data-tab="AI Prompts">
-      <span class="nav-ico">✨</span>
-      <span class="nav-lbl">AI Prompts</span>
+    <button type="button" class="nav-item active" data-tab="AI Video Prompts">
+      <span class="nav-ico">🎬</span>
+      <span class="nav-lbl">AI Video Prompts</span>
     </button>
     <button type="button" class="nav-item" data-tab="AI Photo">
       <span class="nav-ico">🖼️</span>
@@ -647,6 +631,10 @@
     <button type="button" class="nav-item" data-tab="AI Tools">
       <span class="nav-ico">🤖</span>
       <span class="nav-lbl">AI Tools</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="Lightroom">
+      <span class="nav-ico">🎨</span>
+      <span class="nav-lbl">Lightroom</span>
     </button>
   </nav>
 
@@ -670,7 +658,7 @@
         <div class="field">
           <label>Category</label>
           <select id="newCategory">
-            <option value="AI Prompts">AI Prompts</option>
+            <option value="AI Video Prompts">AI Video Prompts</option>
             <option value="AI Photo">AI Photo</option>
             <option value="AI Tools">AI Tools</option>
           </select>
@@ -682,32 +670,40 @@
         </div>
 
         <div class="field">
-          <label>Image URL</label>
-          <input type="url" id="newImage" placeholder="https://..." />
+          <label>Photo from Gallery</label>
+          <input type="file" id="newImageFile" accept="image/*" />
         </div>
 
         <div class="field">
-          <label>Prompt / Text (Single-Click Copy)</label>
-          <textarea id="newPrompt" placeholder="Write prompt or tool info..."></textarea>
+          <label>Or Image URL (Optional)</label>
+          <input type="url" id="newImageUrl" placeholder="https://..." />
         </div>
 
-        <button type="button" id="addItemBtn" class="primary-btn">+ Add Card</button>
+        <div class="field" id="toolLinkField" style="display: none;">
+          <label>AI Tool Link (https://...)</label>
+          <input type="url" id="newToolLink" placeholder="https://example.com" />
+        </div>
+
+        <div class="field">
+          <label id="contentLabel">Full Article / Prompt Details</label>
+          <textarea id="newContent" placeholder="Write complete prompt article or tool details..."></textarea>
+        </div>
+
+        <button type="button" id="addItemBtn" class="primary-btn">+ Publish Article</button>
       </div>
     </div>
   </div>
-
-  <script>
+    <script>
     (function () {
-      const ADMIN_PASS = "Saud194virk";
-      const STORAGE_KEY = "sv_tech_clean_v1";
+      const ADMIN_PASS = "saudvirk";
+      const STORAGE_KEY = "sv_tech_articles_v1";
       const MEDIAFIRE_URL = "https://www.mediafire.com/file/cn9mlzx1944la74/app-release.apk/file";
-      let currentTab = "Editor";
+      const FALLBACK_IMG = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80";
+
+      let currentTab = "AI Video Prompts";
       let isAdminUnlocked = false;
-      let activePresetFilter = "none";
-      let hasVideoLoaded = false;
-      let recorder = null;
-      let recordedChunks = [];
-      let isRecording = false;
+      let activeArticle = null;
+      let uploadedAdminDataUrl = "";
 
       function getItems() {
         try {
@@ -732,16 +728,15 @@
           .replace(/"/g, "&quot;");
       }
 
-      function copyToClipboard(text, btn, defaultLabel) {
+      function copyText(text, btn) {
         const done = function () {
           btn.classList.add("copied");
           btn.textContent = "✅ Copied";
           setTimeout(function () {
             btn.classList.remove("copied");
-            btn.textContent = defaultLabel;
+            btn.textContent = "📋 Copy";
           }, 1500);
         };
-
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(function () {
             fallbackCopy(text, done);
@@ -766,235 +761,85 @@
         cb();
       }
 
-      // Real Video Editor Logic
-      const videoFileInput = document.getElementById("videoFileInput");
-      const videoFileLabel = document.getElementById("videoFileLabel");
-      const videoEl = document.getElementById("sourceVideo");
-      const canvas = document.getElementById("videoCanvas");
-      const ctx = canvas.getContext("2d");
-      const brightSlider = document.getElementById("brightSlider");
-      const contrastSlider = document.getElementById("contrastSlider");
-      const satSlider = document.getElementById("satSlider");
-      const speedSlider = document.getElementById("speedSlider");
-      const captionInput = document.getElementById("captionInput");
-      const playPauseBtn = document.getElementById("playPauseBtn");
-      const exportVideoBtn = document.getElementById("exportVideoBtn");
-      const editorStatus = document.getElementById("editorStatus");
-      const speedBadge = document.getElementById("speedBadge");
+      const articleView = document.getElementById("articleView");
+      const cardsSection = document.getElementById("cardsSection");
+      const lightroomSection = document.getElementById("lightroomSection");
+      const articleActionBtn = document.getElementById("articleActionBtn");
 
-      function getCombinedFilter() {
-        const b = brightSlider.value;
-        const c = contrastSlider.value;
-        const s = satSlider.value;
-        const base = "brightness(" + (b / 100) + ") contrast(" + (c / 100) + ") saturate(" + (s / 100) + ")";
-        return activePresetFilter === "none" ? base : base + " " + activePresetFilter;
-      }
+      function openArticle(item) {
+        activeArticle = item;
+        document.getElementById("activeTabTitle").textContent = item.category;
+        document.getElementById("itemCount").textContent = "Article";
+        document.getElementById("articleImg").src = item.image || FALLBACK_IMG;
+        document.getElementById("articleTitle").textContent = item.title;
+        document.getElementById("articleBody").textContent = item.content;
 
-      function drawFrame() {
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.save();
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "#09090d";
-        ctx.fillRect(0, 0, w, h);
-
-        if (hasVideoLoaded && videoEl.readyState >= 2) {
-          ctx.filter = getCombinedFilter();
-          const vw = videoEl.videoWidth || w;
-          const vh = videoEl.videoHeight || h;
-          const scale = Math.min(w / vw, h / vh);
-          const dw = vw * scale;
-          const dh = vh * scale;
-          const dx = (w - dw) / 2;
-          const dy = (h - dh) / 2;
-          ctx.drawImage(videoEl, dx, dy, dw, dh);
-          ctx.filter = "none";
+        if (item.category === "AI Tools" && item.toolLink) {
+          articleActionBtn.textContent = "🔗 Open Tool";
         } else {
-          ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 18px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("Select a video above to start editing", w / 2, h / 2 - 10);
+          articleActionBtn.textContent = "📋 Copy";
         }
 
-        const cap = captionInput.value.trim();
-        if (cap) {
-          ctx.font = "bold 24px sans-serif";
-          ctx.textAlign = "center";
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = "rgba(0,0,0,0.85)";
-          ctx.strokeText(cap, w / 2, h - 28);
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(cap, w / 2, h - 28);
-        }
-        ctx.restore();
-      }
-        function loopCanvas() {
-        drawFrame();
-        requestAnimationFrame(loopCanvas);
+        cardsSection.style.display = "none";
+        lightroomSection.style.display = "none";
+        articleView.classList.add("open");
       }
 
-      function syncEditorLabels() {
-        document.getElementById("brightVal").textContent = brightSlider.value + "%";
-        document.getElementById("contrastVal").textContent = contrastSlider.value + "%";
-        document.getElementById("satVal").textContent = satSlider.value + "%";
-        const sp = Number(speedSlider.value).toFixed(1);
-        document.getElementById("speedVal").textContent = sp + "x";
-        speedBadge.textContent = sp + "x";
-        videoEl.playbackRate = Number(speedSlider.value);
-      }
-
-      videoFileInput.addEventListener("change", function () {
-        const file = videoFileInput.files && videoFileInput.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        videoEl.src = url;
-        videoEl.load();
-        hasVideoLoaded = true;
-        videoFileLabel.textContent = "🎬 " + file.name;
-        editorStatus.textContent = "Video loaded. Tap Play or Export.";
-        videoEl.onloadedmetadata = function () {
-          videoEl.currentTime = 0;
-          syncEditorLabels();
-          drawFrame();
-        };
+      document.getElementById("backToListBtn").addEventListener("click", function () {
+        activeArticle = null;
+        articleView.classList.remove("open");
+        syncView();
       });
 
-      [brightSlider, contrastSlider, satSlider, speedSlider].forEach(function (el) {
-        el.addEventListener("input", syncEditorLabels);
-      });
-
-      document.getElementById("presetRow").addEventListener("click", function (e) {
-        const chip = e.target.closest(".preset-chip");
-        if (!chip) return;
-        document.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-        activePresetFilter = chip.getAttribute("data-filter");
-      });
-
-      playPauseBtn.addEventListener("click", function () {
-        if (!hasVideoLoaded) {
-          editorStatus.textContent = "First select a video file.";
-          return;
-        }
-        if (videoEl.paused) {
-          videoEl.playbackRate = Number(speedSlider.value);
-          videoEl.play().then(function () {
-            playPauseBtn.textContent = "⏸ Pause";
-          }).catch(function () {
-            editorStatus.textContent = "Tap again to play video.";
-          });
+      articleActionBtn.addEventListener("click", function () {
+        if (!activeArticle) return;
+        if (activeArticle.category === "AI Tools" && activeArticle.toolLink) {
+          window.location.href = activeArticle.toolLink;
         } else {
-          videoEl.pause();
-          playPauseBtn.textContent = "▶ Play";
+          copyText(activeArticle.content, articleActionBtn);
         }
       });
 
-      videoEl.addEventListener("ended", function () {
-        playPauseBtn.textContent = "▶ Play";
-        if (isRecording && recorder && recorder.state === "recording") {
-          recorder.stop();
-        }
-      });
-
-      exportVideoBtn.addEventListener("click", function () {
-        if (!hasVideoLoaded) {
-          editorStatus.textContent = "Select a video first to export.";
-          return;
-        }
-        if (isRecording && recorder && recorder.state === "recording") {
-          recorder.stop();
-          return;
-        }
-        if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
-          editorStatus.textContent = "Video export is not supported in this browser.";
-          return;
-        }
-
-        recordedChunks = [];
-        const stream = canvas.captureStream(30);
-        try {
-          recorder = new MediaRecorder(stream);
-        } catch (err) {
-          editorStatus.textContent = "Could not start recording in this browser.";
-          return;
-        }
-
-        recorder.ondataavailable = function (ev) {
-          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
-        };
-
-        recorder.onstop = function () {
-          isRecording = false;
-          exportVideoBtn.classList.remove("recording");
-          exportVideoBtn.textContent = "⬇ Export";
-          if (recordedChunks.length === 0) {
-            editorStatus.textContent = "No frames captured. Play video while exporting.";
-            return;
-          }
-          const blob = new Blob(recordedChunks, { type: recorder.mimeType || "video/webm" });
-          const dlUrl = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = dlUrl;
-          a.download = "sv-tech-edited-video.webm";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          editorStatus.textContent = "Edited video exported!";
-        };
-
-        isRecording = true;
-        exportVideoBtn.classList.add("recording");
-        exportVideoBtn.textContent = "⏹ Stop";
-        editorStatus.textContent = "Recording edited video... tap Stop when done.";
-        recorder.start();
-        videoEl.currentTime = 0;
-        videoEl.playbackRate = Number(speedSlider.value);
-        videoEl.play().then(function () {
-          playPauseBtn.textContent = "⏸ Pause";
-        }).catch(function () {});
-      });
-
-      document.getElementById("copyPresetBtn").addEventListener("click", function () {
-        const info =
-          "SV TECH Video Preset | Caption: " + (captionInput.value.trim() || "") +
-          " | Brightness: " + brightSlider.value + "%" +
-          " | Contrast: " + contrastSlider.value + "%" +
-          " | Saturation: " + satSlider.value + "%" +
-          " | Speed: " + Number(speedSlider.value).toFixed(1) + "x" +
-          " | Filter: " + activePresetFilter;
-        copyToClipboard(info, this, "📋 Copy");
-      });
-
-      // Cards Section
       function renderCards() {
         const grid = document.getElementById("cardsGrid");
         const query = document.getElementById("searchInput").value.trim().toLowerCase();
-        const items = getItems().filter(function (item) {
-          const matchCat = item.category === currentTab;
-          const matchQ = !query || item.title.toLowerCase().includes(query) || item.prompt.toLowerCase().includes(query);
-          return matchCat && matchQ;
+        const allItems = getItems();
+
+        const items = allItems.filter(function (item) {
+          if (query) {
+            return (
+              item.title.toLowerCase().includes(query) ||
+              item.content.toLowerCase().includes(query) ||
+              item.category.toLowerCase().includes(query)
+            );
+          }
+          return item.category === currentTab;
         });
 
+        document.getElementById("activeTabTitle").textContent = query ? "Search Results" : currentTab;
         document.getElementById("itemCount").textContent = items.length + " items";
 
         if (items.length === 0) {
-          grid.innerHTML = '<div class="empty-state">No items added yet in ' + escapeHtml(currentTab) + '.</div>';
+          const msg = query
+            ? 'No matching results found for "' + escapeHtml(query) + '" in any section.'
+            : "No articles in " + escapeHtml(currentTab) + " yet.";
+          grid.innerHTML = '<div class="empty-state">' + msg + "</div>";
           return;
         }
 
         grid.innerHTML = items
           .map(function (item) {
+            const hint = item.category === "AI Tools" ? "Tap to open article & link →" : "Tap to read article & copy →";
             return (
-              '<article class="card">' +
+              '<article class="card" data-open-id="' + item.id + '">' +
                 '<div class="card-thumb-wrap">' +
-                  '<img class="card-thumb" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" />' +
+                  '<img class="card-thumb" src="' + escapeHtml(item.image || FALLBACK_IMG) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" />' +
                   '<span class="card-badge">' + escapeHtml(item.category) + '</span>' +
                   (isAdminUnlocked ? '<button type="button" class="card-del" data-del-id="' + item.id + '">✕</button>' : '') +
                 '</div>' +
                 '<div class="card-body">' +
                   '<div class="card-title">' + escapeHtml(item.title) + '</div>' +
-                  '<div class="prompt-preview">' + escapeHtml(item.prompt) + '</div>' +
-                  '<button type="button" class="copy-btn" data-copy-id="' + item.id + '">📋 Copy</button>' +
+                  '<div class="card-hint">' + hint + '</div>' +
                 '</div>' +
               '</article>'
             );
@@ -1002,14 +847,136 @@
           .join("");
       }
 
+      document.getElementById("cardsGrid").addEventListener("click", function (e) {
+        const delBtn = e.target.closest(".card-del");
+        if (delBtn && isAdminUnlocked) {
+          e.stopPropagation();
+          const id = Number(delBtn.getAttribute("data-del-id"));
+          saveItems(getItems().filter(function (x) { return x.id !== id; }));
+          renderCards();
+          return;
+        }
+
+        const card = e.target.closest(".card");
+        if (!card) return;
+        const id = Number(card.getAttribute("data-open-id"));
+        const item = getItems().find(function (x) { return x.id === id; });
+        if (item) openArticle(item);
+      });
+
+      const lrCanvas = document.getElementById("lrCanvas");
+      const lrCtx = lrCanvas.getContext("2d");
+      const lrFileInput = document.getElementById("lrFileInput");
+      const lrFileLabel = document.getElementById("lrFileLabel");
+      const expSlider = document.getElementById("expSlider");
+      const conSlider = document.getElementById("conSlider");
+      const satSlider = document.getElementById("satSlider");
+      const warmSlider = document.getElementById("warmSlider");
+      let lrImage = new Image();
+      lrImage.crossOrigin = "anonymous";
+      let lrLoaded = false;
+      let lrPreset = "none";
+
+      function renderLightroom() {
+        lrCtx.clearRect(0, 0, lrCanvas.width, lrCanvas.height);
+        lrCtx.fillStyle = "#0d0d15";
+        lrCtx.fillRect(0, 0, lrCanvas.width, lrCanvas.height);
+
+        if (!lrLoaded) {
+          lrCtx.fillStyle = "#9ca3af";
+          lrCtx.font = "bold 18px sans-serif";
+          lrCtx.textAlign = "center";
+          lrCtx.fillText("Choose a photo to grade", lrCanvas.width / 2, lrCanvas.height / 2);
+          return;
+        }
+
+        const b = expSlider.value / 100;
+        const c = conSlider.value / 100;
+        const s = satSlider.value / 100;
+        const wDeg = Number(warmSlider.value);
+        const base = "brightness(" + b + ") contrast(" + c + ") saturate(" + s + ") hue-rotate(" + wDeg + "deg)";
+        lrCtx.save();
+        lrCtx.filter = lrPreset === "none" ? base : base + " " + lrPreset;
+
+        const scale = Math.min(lrCanvas.width / lrImage.width, lrCanvas.height / lrImage.height);
+        const dw = lrImage.width * scale;
+        const dh = lrImage.height * scale;
+        const dx = (lrCanvas.width - dw) / 2;
+        const dy = (lrCanvas.height - dh) / 2;
+        lrCtx.drawImage(lrImage, dx, dy, dw, dh);
+        lrCtx.restore();
+      }
+
+      function syncLrLabels() {
+        document.getElementById("expVal").textContent = expSlider.value + "%";
+        document.getElementById("conVal").textContent = conSlider.value + "%";
+        document.getElementById("satVal").textContent = satSlider.value + "%";
+        document.getElementById("warmVal").textContent = warmSlider.value + "°";
+        renderLightroom();
+      }
+
+      lrFileInput.addEventListener("change", function () {
+        const file = lrFileInput.files && lrFileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          lrImage = new Image();
+          lrImage.onload = function () {
+            lrLoaded = true;
+            lrFileLabel.textContent = "📷 " + file.name;
+            renderLightroom();
+          };
+          lrImage.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      [expSlider, conSlider, satSlider, warmSlider].forEach(function (el) {
+        el.addEventListener("input", syncLrLabels);
+      });
+
+      document.getElementById("lrPresetRow").addEventListener("click", function (e) {
+        const chip = e.target.closest(".preset-chip");
+        if (!chip) return;
+        document.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        lrPreset = chip.getAttribute("data-filter");
+        renderLightroom();
+      });
+
+      document.getElementById("lrResetBtn").addEventListener("click", function () {
+        expSlider.value = 100;
+        conSlider.value = 100;
+        satSlider.value = 100;
+        warmSlider.value = 0;
+        lrPreset = "none";
+        document.querySelectorAll(".preset-chip").forEach(function (c, i) {
+          c.classList.toggle("active", i === 0);
+        });
+        syncLrLabels();
+      });
+
+      document.getElementById("lrSaveBtn").addEventListener("click", function () {
+        if (!lrLoaded) return;
+        const link = document.createElement("a");
+        link.download = "sv-tech-lightroom.png";
+        link.href = lrCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
       function syncView() {
+        articleView.classList.remove("open");
         document.getElementById("activeTabTitle").textContent = currentTab;
-        const isEditor = currentTab === "Editor";
-        document.getElementById("editorSection").style.display = isEditor ? "flex" : "none";
-        document.getElementById("cardsSection").style.display = isEditor ? "none" : "block";
-        if (isEditor) {
-          document.getElementById("itemCount").textContent = "Video Studio";
+        if (currentTab === "Lightroom") {
+          cardsSection.style.display = "none";
+          lightroomSection.style.display = "flex";
+          document.getElementById("itemCount").textContent = "Color Studio";
+          syncLrLabels();
         } else {
+          lightroomSection.style.display = "none";
+          cardsSection.style.display = "block";
           renderCards();
         }
       }
@@ -1020,31 +987,40 @@
         document.querySelectorAll(".nav-item").forEach(function (el) { el.classList.remove("active"); });
         btn.classList.add("active");
         currentTab = btn.getAttribute("data-tab");
+        document.getElementById("searchInput").value = "";
         syncView();
       });
 
       document.getElementById("searchInput").addEventListener("input", renderCards);
 
-      document.getElementById("cardsGrid").addEventListener("click", function (e) {
-        const copyBtn = e.target.closest(".copy-btn");
-        if (copyBtn) {
-          const id = Number(copyBtn.getAttribute("data-copy-id"));
-          const item = getItems().find(function (x) { return x.id === id; });
-          if (item) copyToClipboard(item.prompt, copyBtn, "📋 Copy");
-          return;
-        }
-
-        const delBtn = e.target.closest(".card-del");
-        if (delBtn && isAdminUnlocked) {
-          const id = Number(delBtn.getAttribute("data-del-id"));
-          saveItems(getItems().filter(function (x) { return x.id !== id; }));
-          renderCards();
-        }
-      });
-
       document.getElementById("downloadLink").addEventListener("click", function (e) {
         e.preventDefault();
         window.location.href = MEDIAFIRE_URL;
+      });
+
+      const newCategoryEl = document.getElementById("newCategory");
+      const toolLinkField = document.getElementById("toolLinkField");
+      const contentLabel = document.getElementById("contentLabel");
+
+      function syncCategoryFields() {
+        const isTool = newCategoryEl.value === "AI Tools";
+        toolLinkField.style.display = isTool ? "block" : "none";
+        contentLabel.textContent = isTool ? "Tool Article / Details" : "Full Article / Prompt Details";
+      }
+
+      newCategoryEl.addEventListener("change", syncCategoryFields);
+
+      document.getElementById("newImageFile").addEventListener("change", function () {
+        const file = this.files && this.files[0];
+        if (!file) {
+          uploadedAdminDataUrl = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          uploadedAdminDataUrl = ev.target.result;
+        };
+        reader.readAsDataURL(file);
       });
 
       function openAdminModal() {
@@ -1053,9 +1029,10 @@
           document.getElementById("adminModalTitle").textContent = "Admin Panel (SV TECH)";
           document.getElementById("adminLockBox").style.display = "none";
           document.getElementById("adminPanelBox").style.display = "block";
-          if (currentTab !== "Editor") {
-            document.getElementById("newCategory").value = currentTab;
+          if (currentTab !== "Lightroom") {
+            newCategoryEl.value = currentTab;
           }
+          syncCategoryFields();
         } else {
           document.getElementById("adminModalTitle").textContent = "Admin Lock";
           document.getElementById("adminLockBox").style.display = "block";
@@ -1075,40 +1052,48 @@
           isAdminUnlocked = true;
           document.getElementById("adminTrigger").classList.add("unlocked");
           openAdminModal();
-          if (currentTab !== "Editor") renderCards();
+          if (currentTab !== "Lightroom") renderCards();
         } else {
           document.getElementById("passError").style.display = "block";
         }
       });
 
       document.getElementById("addItemBtn").addEventListener("click", function () {
-        const category = document.getElementById("newCategory").value;
+        const category = newCategoryEl.value;
         const title = document.getElementById("newTitle").value.trim();
-        const image =
-          document.getElementById("newImage").value.trim() ||
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80";
-        const prompt = document.getElementById("newPrompt").value.trim();
+        const urlInput = document.getElementById("newImageUrl").value.trim();
+        const toolLink = document.getElementById("newToolLink").value.trim();
+        const content = document.getElementById("newContent").value.trim();
+        const finalImg = uploadedAdminDataUrl || urlInput || FALLBACK_IMG;
 
-        if (!title || !prompt) {
-          alert("Please enter Title and Prompt/Text.");
+        if (!title || !content) {
+          alert("Please enter Title and Article/Prompt text.");
           return;
         }
 
         const items = getItems();
-        items.unshift({ id: Date.now(), category: category, title: title, image: image, prompt: prompt });
+        items.unshift({
+          id: Date.now(),
+          category: category,
+          title: title,
+          image: finalImg,
+          toolLink: toolLink,
+          content: content
+        });
         saveItems(items);
 
+        uploadedAdminDataUrl = "";
         document.getElementById("newTitle").value = "";
-        document.getElementById("newImage").value = "";
-        document.getElementById("newPrompt").value = "";
+        document.getElementById("newImageFile").value = "";
+        document.getElementById("newImageUrl").value = "";
+        document.getElementById("newToolLink").value = "";
+        document.getElementById("newContent").value = "";
         document.getElementById("adminModal").classList.remove("open");
 
         if (currentTab === category) renderCards();
       });
 
-      syncEditorLabels();
       syncView();
-      loopCanvas();
     })();
   </script>
 </body>
